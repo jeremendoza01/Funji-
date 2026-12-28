@@ -31,6 +31,7 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
   );
 
   const handleFilterClick = (filterId) => {
+    if (filterId === activeFilter) return;
     setActiveFilter(filterId);
     setFilterRun((n) => n + 1);
   };
@@ -48,7 +49,7 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
           </p>
           <h2
             id="productos-title"
-            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.015em]"
+            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.02em]"
           >
             Nuestros productos
           </h2>
@@ -68,15 +69,15 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                 type="button"
                 aria-pressed={pressed}
                 onClick={() => handleFilterClick(filter.id)}
-                className={`inline-flex min-h-[44px] items-center gap-[0.45rem] rounded-full border px-[1.15rem] py-2 font-medium transition-colors duration-200 ${
+                className={`inline-flex min-h-[44px] items-center gap-[0.45rem] rounded-full border px-[1.15rem] py-2 font-medium transition-[transform,border-color,background-color,color] duration-[160ms] ease-ui-out active:scale-[0.97] ${
                   pressed
                     ? "border-ink bg-ink text-bg"
-                    : "border-line bg-surface text-ink hover:border-amber hover:text-amber-light"
+                    : "border-line bg-surface text-ink hover-fine:border-amber hover-fine:text-amber-light"
                 }`}
               >
                 {filter.icon ? <i className={filter.icon} aria-hidden="true" /> : null}
                 <span>{filter.label}</span>
-                <span className="font-mono text-[0.75rem] opacity-72">{count}</span>
+                <span className="font-mono text-[0.75rem] opacity-72 tabular-nums">{count}</span>
               </button>
             );
           })}
@@ -104,7 +105,7 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                 className="flex"
               >
                 <article
-                  className={`group flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-amber-light/45 hover:shadow-card ${
+                  className={`group flex h-full w-full flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[transform,border-color,box-shadow] duration-[220ms] ease-ui-out hover-fine:-translate-y-1.5 hover-fine:border-amber-light/45 hover-fine:shadow-card ${
                     filterRun > 0 ? "animate-pop" : ""
                   }`}
                 >
@@ -114,13 +115,31 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                       alt={product.alt}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-600 ease-smooth group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-ui-out group-hover-fine:scale-105"
                     />
                     <span
                       className={`absolute top-[0.85rem] left-[0.85rem] inline-flex items-center rounded-full border border-current bg-bg/82 px-[0.78rem] py-[0.36rem] font-mono text-[0.7rem] leading-none font-semibold tracking-[0.08em] uppercase backdrop-blur-[6px] ${product.tagClass}`}
                     >
                       {product.tag}
                     </span>
+                    {product.video ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenLightbox({
+                            type: "video",
+                            src: product.video.src,
+                            poster: product.video.poster,
+                            caption: product.video.caption,
+                          })
+                        }
+                        aria-label={product.video.label}
+                        className="absolute right-[0.85rem] bottom-[0.85rem] inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-bg/82 px-3 py-[0.4rem] font-mono text-[0.72rem] leading-none font-semibold text-ink backdrop-blur-[6px] transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.96]"
+                      >
+                        <i className="fa-solid fa-play text-[0.68rem] text-amber-light" aria-hidden="true" />
+                        Ver video
+                      </button>
+                    ) : null}
                   </div>
 
                   <div className="flex flex-1 flex-col gap-3 p-[1.35rem]">
@@ -175,7 +194,7 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                           id="select-fitoterapia"
                           value={selectedVariantId}
                           onChange={(e) => setSelectedVariantId(e.target.value)}
-                          className="select-chevron min-h-[44px] w-full cursor-pointer rounded-[12px] border-[1.5px] border-ink/16 bg-bg py-2 pr-[2.4rem] pl-[0.85rem] text-[0.9rem] text-ink transition-all duration-200 hover:border-ink/32 focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)] focus:outline-none"
+                          className="select-chevron min-h-[44px] w-full cursor-pointer rounded-[12px] border-[1.5px] border-ink/16 bg-bg py-2 pr-[2.4rem] pl-[0.85rem] text-[0.9rem] text-ink transition-[border-color,box-shadow] duration-[180ms] ease-ui-out hover-fine:border-ink/32 focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)] focus:outline-none"
                         >
                           {product.variants.map((v) => (
                             <option key={v.id} value={v.id} className="bg-surface text-ink">
@@ -187,14 +206,22 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                     ) : null}
 
                     <div className="mt-auto grid gap-[0.55rem] pt-2.5">
-                      {product.secondaryLink ? (
-                        <a
-                          href={product.secondaryLink.href}
-                          className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink/35 bg-bg/35 px-6 py-3 text-center font-semibold tracking-[0.015em] text-ink no-underline transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:border-amber-light hover:text-amber-light active:translate-y-px"
+                      {product.video ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenLightbox({
+                              type: "video",
+                              src: product.video.src,
+                              poster: product.video.poster,
+                              caption: product.video.caption,
+                            })
+                          }
+                          className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink/35 bg-bg/35 px-6 py-3 text-center font-semibold tracking-[0.015em] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:-translate-y-0.5 hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.97]"
                         >
-                          <i className={product.secondaryLink.icon} aria-hidden="true" />{" "}
-                          {product.secondaryLink.label}
-                        </a>
+                          <i className={product.video.icon} aria-hidden="true" />{" "}
+                          {product.video.label}
+                        </button>
                       ) : null}
 
                       {product.lightbox ? (
@@ -202,12 +229,13 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                           type="button"
                           onClick={() =>
                             onOpenLightbox({
+                              type: "image",
                               src: product.lightbox.src,
                               alt: product.lightbox.alt,
                               caption: product.lightbox.caption,
                             })
                           }
-                          className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink/35 bg-bg/35 px-6 py-3 text-center font-semibold tracking-[0.015em] text-ink transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:border-amber-light hover:text-amber-light active:translate-y-px"
+                          className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-ink/35 bg-bg/35 px-6 py-3 text-center font-semibold tracking-[0.015em] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:-translate-y-0.5 hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.97]"
                         >
                           <i className={product.lightbox.icon} aria-hidden="true" />{" "}
                           {product.lightbox.label}
@@ -224,10 +252,10 @@ export function CatalogSection({ itemIds, onAddOrOpen, onOpenLightbox }) {
                             img: product.image,
                           })
                         }
-                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] px-6 py-3 text-center font-semibold tracking-[0.015em] transition-all duration-200 ease-smooth active:translate-y-px ${
+                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] px-6 py-3 text-center font-semibold tracking-[0.015em] transition-[transform,background-color,color,border-color,box-shadow] duration-[160ms] ease-ui-out active:scale-[0.97] ${
                           inCart
-                            ? "border-moss bg-moss/16 text-moss-light hover:-translate-y-0.5 hover:bg-moss/25"
-                            : "border-transparent bg-amber text-on-accent hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-[0_10px_28px_rgba(212,140,62,0.32)]"
+                            ? "border-moss bg-moss/16 text-moss-light hover-fine:-translate-y-0.5 hover-fine:bg-moss/25"
+                            : "border-transparent bg-amber text-on-accent hover-fine:-translate-y-0.5 hover-fine:bg-amber-light hover-fine:shadow-[0_10px_28px_rgba(212,140,62,0.32)]"
                         }`}
                       >
                         <i className={`fa-solid ${inCart ? "fa-check" : "fa-plus"}`} aria-hidden="true" />

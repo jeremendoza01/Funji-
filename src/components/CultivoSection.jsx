@@ -11,7 +11,7 @@ export function CultivoSection() {
           </p>
           <h2
             id="cultivo-title"
-            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.015em]"
+            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.02em]"
           >
             Cómo se cultivan nuestros hongos
           </h2>
@@ -28,11 +28,11 @@ export function CultivoSection() {
               key={step.title}
               as="li"
               delay={idx}
-              className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-all duration-[250ms] ease-smooth hover:-translate-y-[3px] hover:border-amber-light/40"
+              className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-[transform,border-color,opacity] duration-200 ease-ui-out hover-fine:-translate-y-[3px] hover-fine:border-amber-light/40"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14]"
+                className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14] tabular-nums"
               >
                 0{idx + 1}
               </span>
@@ -86,7 +86,7 @@ export function CultivoSection() {
                 {CULTIVO_SPECS.map((row) => (
                   <tr
                     key={row.name}
-                    className="border-b border-line transition-colors last:border-b-0 hover:bg-amber-light/[0.04]"
+                    className="border-b border-line transition-colors duration-150 ease-out last:border-b-0 hover-fine:bg-amber-light/[0.04]"
                   >
                     <td className="px-5 py-[0.95rem] align-middle">
                       <strong className="text-ink">{row.name}</strong>
@@ -94,16 +94,16 @@ export function CultivoSection() {
                     </td>
                     <td className="px-5 py-[0.95rem] align-middle">{row.substrate}</td>
                     <td className="px-5 py-[0.95rem] align-middle">
-                      <code className="inline-block rounded-md bg-ink/[0.07] px-2 py-[0.18rem] font-mono text-[0.82rem] text-cream">
+                      <code className="inline-block rounded-md bg-ink/[0.07] px-2 py-[0.18rem] font-mono text-[0.82rem] text-cream tabular-nums">
                         {row.temp}
                       </code>
                     </td>
                     <td className="px-5 py-[0.95rem] align-middle">
-                      <code className="inline-block rounded-md bg-ink/[0.07] px-2 py-[0.18rem] font-mono text-[0.82rem] text-cream">
+                      <code className="inline-block rounded-md bg-ink/[0.07] px-2 py-[0.18rem] font-mono text-[0.82rem] text-cream tabular-nums">
                         {row.humidity}
                       </code>
                     </td>
-                    <td className="px-5 py-[0.95rem] align-middle">{row.cycle}</td>
+                    <td className="px-5 py-[0.95rem] align-middle tabular-nums">{row.cycle}</td>
                     <td className="px-5 py-[0.95rem] align-middle">{row.destination}</td>
                   </tr>
                 ))}

@@ -89,14 +89,14 @@ export function ContactSection({ cartCount, formatCartText }) {
     const hasError = touched[name] && Boolean(errors[name]);
     const isValid = touched[name] && !errors[name];
     let stateClass =
-      "border-ink/16 hover:border-ink/32 focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)]";
+      "border-ink/16 hover-fine:border-ink/32 focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)]";
     if (hasError) {
       stateClass = "border-danger focus:border-danger focus:shadow-[0_0_0_4px_rgba(255,122,122,0.22)]";
     } else if (isValid) {
       stateClass =
-        "border-moss-light/65 hover:border-moss-light focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)]";
+        "border-moss-light/65 hover-fine:border-moss-light focus:border-amber focus:shadow-[0_0_0_4px_rgba(212,140,62,0.24)]";
     }
-    return `min-h-[50px] w-full rounded-[12px] border-[1.5px] bg-bg px-4 py-3 text-ink placeholder:text-[#8b8172] transition-[border-color,box-shadow] duration-200 focus:outline-none ${stateClass} ${extra}`;
+    return `min-h-[50px] w-full rounded-[12px] border-[1.5px] bg-bg px-4 py-3 text-ink placeholder:text-[#8b8172] transition-[border-color,box-shadow] duration-[180ms] ease-ui-out focus:outline-none ${stateClass} ${extra}`;
   };
 
   return (
@@ -109,7 +109,7 @@ export function ContactSection({ cartCount, formatCartText }) {
             </p>
             <h2
               id="contacto-title"
-              className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.015em]"
+              className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.02em]"
             >
               Hablemos sobre tu consulta
             </h2>
@@ -125,7 +125,7 @@ export function ContactSection({ cartCount, formatCartText }) {
                 href={waLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-all duration-200 ease-smooth hover:translate-x-1 hover:border-amber-light"
+                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-[transform,border-color] duration-[180ms] ease-ui-out hover-fine:translate-x-1 hover-fine:border-amber-light active:scale-[0.98]"
               >
                 <span className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-amber/16 text-[1.28rem] text-amber-light">
                   <i className="fa-brands fa-whatsapp" aria-hidden="true" />
@@ -141,7 +141,7 @@ export function ContactSection({ cartCount, formatCartText }) {
                 href={CONFIG.instagramFungi}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-all duration-200 ease-smooth hover:translate-x-1 hover:border-amber-light"
+                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-[transform,border-color] duration-[180ms] ease-ui-out hover-fine:translate-x-1 hover-fine:border-amber-light active:scale-[0.98]"
               >
                 <span className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-amber/16 text-[1.28rem] text-amber-light">
                   <i className="fa-brands fa-instagram" aria-hidden="true" />
@@ -157,7 +157,7 @@ export function ContactSection({ cartCount, formatCartText }) {
                 href={CONFIG.instagramSimbiosis}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-all duration-200 ease-smooth hover:translate-x-1 hover:border-amber-light"
+                className="flex items-center gap-4 rounded-[12px] border border-line bg-surface/82 px-[1.05rem] py-[0.95rem] no-underline transition-[transform,border-color] duration-[180ms] ease-ui-out hover-fine:translate-x-1 hover-fine:border-amber-light active:scale-[0.98]"
               >
                 <span className="grid h-[46px] w-[46px] flex-none place-items-center rounded-full bg-amber/16 text-[1.28rem] text-amber-light">
                   <i className="fa-solid fa-seedling" aria-hidden="true" />
@@ -277,7 +277,7 @@ export function ContactSection({ cartCount, formatCartText }) {
                 ) : (
                   <p id="err-mensaje" className="hidden" />
                 )}
-                <p id="hint-mensaje" className="ml-auto font-mono text-[0.8rem] text-muted">
+                <p id="hint-mensaje" className="ml-auto font-mono text-[0.8rem] text-muted tabular-nums">
                   {values.mensaje.length}/600
                 </p>
               </div>
@@ -292,13 +292,15 @@ export function ContactSection({ cartCount, formatCartText }) {
                   onChange={handleChange}
                   className="mt-[0.15rem] h-5 w-5 flex-none accent-amber"
                 />
-                <span>Incluir los productos de mi consulta ({cartCount})</span>
+                <span>
+                  Incluir los productos de mi consulta (<span className="tabular-nums">{cartCount}</span>)
+                </span>
               </label>
             ) : null}
 
             <button
               type="submit"
-              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-[1.8rem] py-[0.9rem] text-[1.03rem] font-semibold tracking-[0.015em] text-on-accent transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:translate-y-px"
+              className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-[1.8rem] py-[0.9rem] text-[1.03rem] font-semibold tracking-[0.015em] text-on-accent transition-[transform,background-color,box-shadow] duration-[160ms] ease-ui-out hover-fine:-translate-y-0.5 hover-fine:bg-amber-light hover-fine:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:scale-[0.97]"
             >
               <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Enviar por WhatsApp
             </button>

@@ -59,8 +59,10 @@ export const PRODUCTS = [
       { icon: "fa-solid fa-shield-halved", text: "Inmunomodulador" },
     ],
     desc: "Concentrado de cuerpo fructífero propio para apoyo inmunológico, manejo del estrés, descanso y equilibrio general.",
-    secondaryLink: {
-      href: "#taller",
+    video: {
+      src: "/media/reel-reishi.mp4",
+      poster: "/images/producto-reishi.jpg",
+      caption: "Doble extracto de Reishi · Ganoderma lucidum (gotero 60 ml)",
       icon: "fa-solid fa-circle-play",
       label: "Ver video del Reishi",
     },
@@ -182,5 +184,12 @@ export const PRODUCTS = [
     ],
     desc: "Línea complementaria de fitoterapia: elegí la variedad que querés sumar a tu consulta.",
     variants: FITOTERAPIA_VARIANTS,
+    video: {
+      src: "/media/reel-ruda.mp4",
+      poster: "/images/producto-fitoterapia.jpg",
+      caption: "Tintura Madre de Ruda · Ruta graveolens (gotero 60 ml)",
+      icon: "fa-solid fa-circle-play",
+      label: "Ver video de Tintura de Ruda",
+    },
   },
 ];

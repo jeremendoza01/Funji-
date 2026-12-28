@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 export function HowToBuySection({ cartCount, bumpKey, onOpenCart }) {
   return (
-    <section id="como-comprar" aria-labelledby="pasos-title" className="bg-bg-2 py-[clamp(4rem,9vw,6.75rem)]">
+    <section id="como-comprar" aria-labelledby="pasos-title" className="py-[clamp(4rem,9vw,6.75rem)]">
       <div className="mx-auto w-[min(100%-2rem,1180px)]">
         <Reveal className="mx-auto mb-[clamp(2rem,5vw,3.25rem)] max-w-[720px] text-center">
           <p className="inline-flex items-center justify-center gap-2 rounded-full border border-amber-light/35 bg-amber-light/[0.08] px-4 py-[0.45rem] font-mono text-[0.76rem] leading-[1.2] font-semibold tracking-[0.13em] text-amber-light uppercase">
@@ -11,7 +11,7 @@ export function HowToBuySection({ cartCount, bumpKey, onOpenCart }) {
           </p>
           <h2
             id="pasos-title"
-            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.015em]"
+            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.02em]"
           >
             Cómo hacer tu pedido
           </h2>
@@ -23,11 +23,11 @@ export function HowToBuySection({ cartCount, bumpKey, onOpenCart }) {
               key={step.title}
               as="li"
               delay={idx}
-              className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-all duration-[250ms] ease-smooth hover:-translate-y-[3px] hover:border-amber-light/40"
+              className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-[transform,border-color,opacity] duration-200 ease-ui-out hover-fine:-translate-y-[3px] hover-fine:border-amber-light/40"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14]"
+                className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14] tabular-nums"
               >
                 0{idx + 1}
               </span>
@@ -47,13 +47,13 @@ export function HowToBuySection({ cartCount, bumpKey, onOpenCart }) {
             aria-controls="cart"
             aria-haspopup="dialog"
             aria-label={`Abrir mi consulta (${cartCount} producto${cartCount === 1 ? "" : "s"})`}
-            className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-[1.8rem] py-[0.9rem] text-[1.03rem] font-semibold tracking-[0.015em] text-on-accent transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:translate-y-px"
+            className="inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-[1.8rem] py-[0.9rem] text-[1.03rem] font-semibold tracking-[0.015em] text-on-accent transition-[transform,background-color,box-shadow] duration-[160ms] ease-ui-out hover-fine:-translate-y-0.5 hover-fine:bg-amber-light hover-fine:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:scale-[0.97]"
           >
             <i className="fa-solid fa-basket-shopping" aria-hidden="true" /> Ver mi consulta
             {cartCount > 0 ? (
               <span
                 key={bumpKey}
-                className={`grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent ${
+                className={`grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent tabular-nums ${
                   bumpKey > 0 ? "animate-bump" : ""
                 }`}
               >

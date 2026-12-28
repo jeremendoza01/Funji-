@@ -8,7 +8,6 @@ import { AboutSection } from "./components/AboutSection";
 import { SpeciesSection } from "./components/SpeciesSection";
 import { CultivoSection } from "./components/CultivoSection";
 import { CatalogSection } from "./components/CatalogSection";
-import { TallerSection } from "./components/TallerSection";
 import { HowToBuySection } from "./components/HowToBuySection";
 import { FaqSection } from "./components/FaqSection";
 import { ContactSection } from "./components/ContactSection";
@@ -17,6 +16,8 @@ import { FloatingControls } from "./components/FloatingControls";
 import { CartDrawer } from "./components/CartDrawer";
 import { LightboxModal } from "./components/LightboxModal";
 import { Toast } from "./components/Toast";
+
+const TOAST_DURATION_MS = 2600;
 
 function pauseAllVideos() {
   document.querySelectorAll("video").forEach((v) => {
@@ -43,20 +44,58 @@ export default function App() {
   const [showToTop, setShowToTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [lightboxImage, setLightboxImage] = useState(null);
+  const [lightboxMedia, setLightboxMedia] = useState(null);
   const [toast, setToast] = useState({ visible: false, message: "", icon: "fa-circle-check" });
 
+  // Sonner principle: pausar el timer del toast en hover o si la pestaña queda oculta
   const toastTimerRef = useRef(null);
+  const toastDeadlineRef = useRef(0);
+  const toastRemainingRef = useRef(TOAST_DURATION_MS);
+  const toastVisibleRef = useRef(false);
 
-  const showToast = useCallback((message, icon = "fa-circle-check") => {
-    setToast({ visible: true, message, icon });
+  const scheduleToastDismiss = useCallback((ms) => {
     clearTimeout(toastTimerRef.current);
+    toastDeadlineRef.current = Date.now() + ms;
+    toastRemainingRef.current = ms;
     toastTimerRef.current = setTimeout(() => {
+      toastVisibleRef.current = false;
       setToast((prev) => ({ ...prev, visible: false }));
-    }, 2600);
+    }, ms);
   }, []);
 
-  useEffect(() => () => clearTimeout(toastTimerRef.current), []);
+  const pauseToast = useCallback(() => {
+    if (!toastTimerRef.current) return;
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = null;
+    toastRemainingRef.current = Math.max(400, toastDeadlineRef.current - Date.now());
+  }, []);
+
+  const resumeToast = useCallback(() => {
+    if (toastVisibleRef.current && !toastTimerRef.current) {
+      scheduleToastDismiss(toastRemainingRef.current);
+    }
+  }, [scheduleToastDismiss]);
+
+  const showToast = useCallback(
+    (message, icon = "fa-circle-check") => {
+      toastVisibleRef.current = true;
+      setToast({ visible: true, message, icon });
+      scheduleToastDismiss(TOAST_DURATION_MS);
+    },
+    [scheduleToastDismiss]
+  );
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) pauseToast();
+      else resumeToast();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearTimeout(toastTimerRef.current);
+    };
+  }, [pauseToast, resumeToast]);
 
   // Scroll listener con estados booleanos derivados para evitar re-renders innecesarios
   useEffect(() => {
@@ -72,19 +111,19 @@ export default function App() {
 
   // Bloqueo de scroll del body cuando hay menú móvil o diálogos abiertos
   useEffect(() => {
-    const locked = menuOpen || cartOpen || Boolean(lightboxImage);
+    const locked = menuOpen || cartOpen || Boolean(lightboxMedia);
     document.body.classList.toggle("overflow-hidden", locked);
     return () => document.body.classList.remove("overflow-hidden");
-  }, [menuOpen, cartOpen, lightboxImage]);
+  }, [menuOpen, cartOpen, lightboxMedia]);
 
   const handleOpenCart = useCallback(() => {
     pauseAllVideos();
     setCartOpen(true);
   }, []);
 
-  const handleOpenLightbox = useCallback((img) => {
+  const handleOpenLightbox = useCallback((media) => {
     pauseAllVideos();
-    setLightboxImage(img);
+    setLightboxMedia(media);
   }, []);
 
   const handleAddOrOpen = useCallback(
@@ -108,12 +147,17 @@ export default function App() {
     [removeItem, showToast]
   );
 
+  const handleClearCart = useCallback(() => {
+    clearCart();
+    showToast("Lista vaciada", "fa-trash-can");
+  }, [clearCart, showToast]);
+
   return (
     <>
       <div id="top" />
       <a
         href="#main"
-        className="fixed -top-20 left-4 z-[1000] rounded-[12px] bg-amber-light px-[1.1rem] py-3 font-bold text-on-accent no-underline transition-[top] duration-200 focus:top-4"
+        className="fixed -top-20 left-4 z-[1000] rounded-[12px] bg-amber-light px-[1.1rem] py-3 font-bold text-on-accent no-underline transition-[top] duration-200 ease-ui-out focus:top-4"
       >
         Saltar al contenido
       </a>
@@ -139,7 +183,6 @@ export default function App() {
           onAddOrOpen={handleAddOrOpen}
           onOpenLightbox={handleOpenLightbox}
         />
-        <TallerSection onOpenLightbox={handleOpenLightbox} />
         <HowToBuySection
           cartCount={totalCount}
           bumpKey={bumpKey}
@@ -158,16 +201,16 @@ export default function App() {
         onClose={() => setCartOpen(false)}
         onUpdateQty={updateQty}
         onRemove={handleRemoveItem}
-        onClear={clearCart}
+        onClear={handleClearCart}
         formatCartText={formatCartText}
       />
 
       <LightboxModal
-        image={lightboxImage}
-        onClose={() => setLightboxImage(null)}
+        media={lightboxMedia}
+        onClose={() => setLightboxMedia(null)}
       />
 
-      <Toast toast={toast} />
+      <Toast toast={toast} onPause={pauseToast} onResume={resumeToast} />
     </>
   );
 }

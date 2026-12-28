@@ -5,7 +5,6 @@ const FOOTER_LINKS = [
   { href: "#especies", label: "Guía de especies" },
   { href: "#cultivo", label: "Cómo cultivamos" },
   { href: "#productos", label: "Catálogo" },
-  { href: "#taller", label: "Desde nuestro taller" },
   { href: "#faq", label: "Preguntas frecuentes" },
 ];
 
@@ -22,7 +21,7 @@ export function Footer() {
               e.preventDefault();
               scrollToTop();
             }}
-            className="inline-flex items-center gap-[0.7rem] rounded-full no-underline"
+            className="inline-flex items-center gap-[0.7rem] rounded-full no-underline transition-transform duration-[160ms] ease-ui-out active:scale-[0.97]"
           >
             <img
               src="/images/logo-mark.jpg"
@@ -30,7 +29,7 @@ export function Footer() {
               width={44}
               height={44}
               loading="lazy"
-              className="h-11 w-11 rounded-full border-[1.5px] border-amber-light/45 bg-[#120f0b] object-cover"
+              className="h-11 w-11 shrink-0 rounded-full border-[1.5px] border-amber-light/45 bg-[#120f0b] object-cover"
             />
             <span className="flex flex-col text-left leading-[1.05]">
               <span className="font-brand text-[1.32rem] font-bold tracking-[-0.01em] text-ink">
@@ -53,7 +52,7 @@ export function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-block py-[0.38rem] no-underline transition-colors duration-200 hover:text-amber-light"
+                  className="inline-block py-[0.38rem] no-underline transition-colors duration-150 ease-out hover-fine:text-amber-light"
                 >
                   {item.label}
                 </a>
@@ -73,7 +72,7 @@ export function Footer() {
                   href={src.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-[0.38rem] no-underline transition-colors duration-200 hover:text-amber-light"
+                  className="inline-block py-[0.38rem] no-underline transition-colors duration-150 ease-out hover-fine:text-amber-light"
                 >
                   {src.shortLabel}
                 </a>
@@ -87,7 +86,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Fungi Concarán"
-              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-all duration-200 ease-smooth hover:-translate-y-[3px] hover:bg-amber hover:text-on-accent"
+              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-[transform,background-color,color] duration-[160ms] ease-ui-out hover-fine:-translate-y-[3px] hover-fine:bg-amber hover-fine:text-on-accent active:scale-[0.95]"
             >
               <i className="fa-brands fa-instagram" aria-hidden="true" />
             </a>
@@ -96,7 +95,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Simbiosis Geo"
-              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-all duration-200 ease-smooth hover:-translate-y-[3px] hover:bg-amber hover:text-on-accent"
+              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-[transform,background-color,color] duration-[160ms] ease-ui-out hover-fine:-translate-y-[3px] hover-fine:bg-amber hover-fine:text-on-accent active:scale-[0.95]"
             >
               <i className="fa-solid fa-seedling" aria-hidden="true" />
             </a>
@@ -105,7 +104,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-all duration-200 ease-smooth hover:-translate-y-[3px] hover:bg-amber hover:text-on-accent"
+              className="grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface text-[1.18rem] text-ink no-underline transition-[transform,background-color,color] duration-[160ms] ease-ui-out hover-fine:-translate-y-[3px] hover-fine:bg-amber hover-fine:text-on-accent active:scale-[0.95]"
             >
               <i className="fa-brands fa-whatsapp" aria-hidden="true" />
             </a>

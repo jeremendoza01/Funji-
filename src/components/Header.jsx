@@ -35,11 +35,11 @@ export function Header({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[100] h-[76px] bg-gradient-to-b from-bg/75 to-transparent transition-colors duration-300">
+    <header className="fixed inset-x-0 top-0 z-[100] h-[76px] bg-gradient-to-b from-bg/75 to-transparent">
       {/* Fondo glassmorphism al scrollear */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 -z-10 bg-bg/88 backdrop-blur-md shadow-[0_1px_0_rgba(245,239,230,0.1)] transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-0 -z-10 bg-bg/88 backdrop-blur-md shadow-[0_1px_0_rgba(245,239,230,0.1)] transition-opacity duration-200 ease-ui-out ${
           isScrolled ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -53,14 +53,14 @@ export function Header({
             scrollToTop();
           }}
           aria-label="Fungi Concarán, volver al inicio"
-          className="inline-flex items-center gap-2.5 rounded-full no-underline lg:justify-self-start"
+          className="inline-flex items-center gap-2.5 rounded-full no-underline transition-transform duration-[160ms] ease-ui-out active:scale-[0.97] lg:justify-self-start"
         >
           <img
             src="/images/logo-mark.jpg"
             alt=""
             width={48}
             height={48}
-            className="h-[42px] w-[42px] rounded-full border-[1.5px] border-amber-light/45 bg-[#120f0b] object-cover sm:h-12 sm:w-12"
+            className="h-[42px] w-[42px] shrink-0 rounded-full border-[1.5px] border-amber-light/45 bg-[#120f0b] object-cover sm:h-12 sm:w-12"
           />
           <span className="flex flex-col leading-[1.05]">
             <span className="font-brand text-[1.15rem] font-bold tracking-[-0.01em] text-ink sm:text-[1.32rem]">
@@ -72,13 +72,14 @@ export function Header({
           </span>
         </a>
 
+        {/* Menú móvil: una sola entrada de contenedor (sin stagger en ítems), salida más rápida */}
         <nav
           id="main-nav"
           aria-label="Principal"
-          className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-[76px] max-lg:bottom-0 max-lg:overflow-y-auto max-lg:bg-bg/98 max-lg:px-4 max-lg:pt-6 max-lg:pb-8 max-lg:transition-[opacity,transform,visibility] max-lg:duration-300 max-lg:ease-smooth lg:justify-self-center ${
+          className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-[76px] max-lg:bottom-0 max-lg:overflow-y-auto max-lg:bg-bg/98 max-lg:px-4 max-lg:pt-6 max-lg:pb-8 max-lg:transition-[opacity,transform,visibility] max-lg:ease-ui-out lg:justify-self-center ${
             menuOpen
-              ? "max-lg:visible max-lg:translate-y-0 max-lg:opacity-100"
-              : "max-lg:invisible max-lg:-translate-y-3 max-lg:opacity-0"
+              ? "max-lg:visible max-lg:translate-y-0 max-lg:opacity-100 max-lg:duration-[240ms]"
+              : "max-lg:invisible max-lg:-translate-y-2 max-lg:opacity-0 max-lg:duration-[180ms] motion-reduce:max-lg:translate-y-0"
           }`}
         >
           <ul className="flex flex-col lg:flex-row lg:gap-[0.15rem]">
@@ -90,7 +91,7 @@ export function Header({
                     href={`#${item.id}`}
                     onClick={closeMenu}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative block font-mono uppercase no-underline transition-colors duration-200 max-lg:border-b max-lg:border-line max-lg:px-2 max-lg:py-[1.05rem] max-lg:text-center max-lg:text-base max-lg:tracking-[0.06em] lg:rounded-full lg:px-[0.8rem] lg:py-[0.55rem] lg:text-[0.8rem] lg:tracking-[0.06em] lg:hover:bg-ink/[0.07] hover:text-amber-light ${
+                    className={`relative block font-mono uppercase no-underline transition-[color,background-color] duration-150 ease-out max-lg:border-b max-lg:border-line max-lg:px-2 max-lg:py-[1.05rem] max-lg:text-center max-lg:text-base max-lg:tracking-[0.06em] lg:rounded-full lg:px-[0.8rem] lg:py-[0.55rem] lg:text-[0.8rem] lg:tracking-[0.06em] hover-fine:text-amber-light lg:hover-fine:bg-ink/[0.07] ${
                       isActive ? "text-amber-light" : "text-[#e4dbcd]"
                     }`}
                   >
@@ -110,7 +111,7 @@ export function Header({
           <a
             href="#contacto"
             onClick={closeMenu}
-            className="mx-auto mt-7 flex min-h-12 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-6 py-3 text-center font-semibold tracking-[0.015em] text-on-accent no-underline transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:translate-y-px lg:hidden"
+            className="mx-auto mt-7 flex min-h-12 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-6 py-3 text-center font-semibold tracking-[0.015em] text-on-accent no-underline transition-[transform,background-color,box-shadow] duration-[160ms] ease-ui-out hover-fine:-translate-y-0.5 hover-fine:bg-amber-light active:scale-[0.97] lg:hidden"
           >
             <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Hacer una consulta
           </a>
@@ -123,13 +124,13 @@ export function Header({
             aria-controls="cart"
             aria-haspopup="dialog"
             aria-label={`Abrir mi consulta (${cartCount} producto${cartCount === 1 ? "" : "s"})`}
-            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-colors duration-200 hover:border-amber-light hover:text-amber-light"
+            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.95]"
           >
             <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
             {cartCount > 0 ? (
               <span
                 key={bumpKey}
-                className={`absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent ${
+                className={`absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent tabular-nums ${
                   bumpKey > 0 ? "animate-bump" : ""
                 }`}
               >
@@ -145,7 +146,7 @@ export function Header({
             aria-controls="main-nav"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-colors duration-200 hover:border-amber-light hover:text-amber-light lg:hidden"
+            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.95] lg:hidden"
           >
             <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`} aria-hidden="true" />
           </button>

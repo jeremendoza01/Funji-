@@ -1,13 +1,58 @@
-import { useState, useRef, Fragment } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, Fragment } from "react";
 import { SPECIES_LIST } from "../data/species";
 import { SCIENTIFIC_SOURCES } from "../data/content";
 import { Reveal } from "./Reveal";
 
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function SpeciesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(0); // 0 = inicial, 1 = derecha, -1 = izquierda
+  const [clipInset, setClipInset] = useState("inset(0 100% 0 0 round 999px)");
+  const [clipReady, setClipReady] = useState(false);
+
+  const listRef = useRef(null);
   const tabRefs = useRef([]);
 
   const activeSpecies = SPECIES_LIST[activeIndex];
+
+  const measureClip = useCallback((index) => {
+    const container = listRef.current;
+    const activeEl = tabRefs.current[index];
+    if (!container || !activeEl) return;
+
+    const containerW = container.offsetWidth;
+    const containerH = container.offsetHeight;
+    if (!containerW || !containerH) return;
+
+    const top = activeEl.offsetTop;
+    const left = activeEl.offsetLeft;
+    const right = Math.max(0, containerW - (left + activeEl.offsetWidth));
+    const bottom = Math.max(0, containerH - (top + activeEl.offsetHeight));
+
+    setClipInset(`inset(${top}px ${right}px ${bottom}px ${left}px round 999px)`);
+  }, []);
+
+  useIsomorphicLayoutEffect(() => {
+    measureClip(activeIndex);
+    const raf = requestAnimationFrame(() => setClipReady(true));
+    return () => cancelAnimationFrame(raf);
+  }, [activeIndex, measureClip]);
+
+  useEffect(() => {
+    const container = listRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => measureClip(activeIndex));
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [activeIndex, measureClip]);
+
+  const selectTab = (nextIndex) => {
+    if (nextIndex === activeIndex) return;
+    setDirection(nextIndex > activeIndex ? 1 : -1);
+    setActiveIndex(nextIndex);
+  };
 
   const handleKeyDown = (e, index) => {
     const keyMap = {
@@ -19,9 +64,16 @@ export function SpeciesSection() {
     if (!(e.key in keyMap)) return;
     e.preventDefault();
     const nextIndex = (keyMap[e.key] + SPECIES_LIST.length) % SPECIES_LIST.length;
-    setActiveIndex(nextIndex);
+    selectTab(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
+
+  const panelAnimClass =
+    direction > 0
+      ? "animate-panel-from-right"
+      : direction < 0
+        ? "animate-panel-from-left"
+        : "";
 
   return (
     <section id="especies" aria-labelledby="especies-title" className="bg-bg-2 py-[clamp(4rem,9vw,6.75rem)]">
@@ -32,7 +84,7 @@ export function SpeciesSection() {
           </p>
           <h2
             id="especies-title"
-            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.015em]"
+            className="mt-[0.9rem] mb-3 font-brand text-[clamp(1.95rem,5.2vw,3.05rem)] tracking-[-0.02em]"
           >
             Los hongos que cultivamos
           </h2>
@@ -43,37 +95,57 @@ export function SpeciesSection() {
         </Reveal>
 
         <Reveal>
-          <div
-            role="tablist"
-            aria-label="Especies cultivadas por Fungi Concarán"
-            className="mb-6 flex flex-wrap justify-center gap-2"
-          >
-            {SPECIES_LIST.map((sp, i) => {
-              const selected = i === activeIndex;
-              return (
-                <button
-                  key={sp.id}
-                  ref={(el) => {
-                    tabRefs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`tab-${sp.id}`}
-                  aria-controls={`panel-${sp.id}`}
-                  aria-selected={selected}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActiveIndex(i)}
-                  onKeyDown={(e) => handleKeyDown(e, i)}
-                  className={`inline-flex min-h-[46px] items-center gap-[0.45rem] rounded-full border px-[1.35rem] py-[0.55rem] font-semibold transition-colors duration-200 ${
-                    selected
-                      ? sp.activeTabClass
-                      : "border-line bg-surface text-ink hover:border-amber-light"
-                  }`}
-                >
-                  {sp.label}
-                </button>
-              );
-            })}
+          {/* Tabs con indicador clip-path sincronizado (RECIPES.md: Tab indicator with color transition) */}
+          <div className="mb-6 flex justify-center">
+            <div
+              ref={listRef}
+              role="tablist"
+              aria-label="Especies cultivadas por Fungi Concarán"
+              className="relative flex flex-wrap justify-center gap-2"
+            >
+              {SPECIES_LIST.map((sp, i) => {
+                const selected = i === activeIndex;
+                return (
+                  <button
+                    key={sp.id}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`tab-${sp.id}`}
+                    aria-controls={`panel-${sp.id}`}
+                    aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => selectTab(i)}
+                    onKeyDown={(e) => handleKeyDown(e, i)}
+                    className="inline-flex min-h-[46px] items-center gap-[0.45rem] rounded-full border border-line bg-surface px-[1.35rem] py-[0.55rem] font-semibold text-ink transition-[transform,border-color] duration-[160ms] ease-ui-out hover-fine:border-amber-light active:scale-[0.97]"
+                  >
+                    {sp.label}
+                  </button>
+                );
+              })}
+
+              {/* Capa duplicada activa recortada con clip-path para sincronizar fondo y color de texto */}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 flex flex-wrap justify-center gap-2 ${
+                  clipReady
+                    ? "transition-[clip-path] duration-[250ms] ease-ui-in-out motion-reduce:transition-none"
+                    : ""
+                }`}
+                style={{ clipPath: clipInset }}
+              >
+                {SPECIES_LIST.map((sp) => (
+                  <span
+                    key={sp.id}
+                    className={`inline-flex min-h-[46px] items-center gap-[0.45rem] rounded-full border px-[1.35rem] py-[0.55rem] font-semibold ${sp.activeTabClass}`}
+                  >
+                    {sp.label}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div
@@ -82,7 +154,7 @@ export function SpeciesSection() {
             id={`panel-${activeSpecies.id}`}
             aria-labelledby={`tab-${activeSpecies.id}`}
             tabIndex={0}
-            className="animate-fade rounded-[20px] border border-line bg-surface p-[clamp(1.35rem,4vw,2.5rem)]"
+            className={`rounded-[20px] border border-line bg-surface p-[clamp(1.35rem,4vw,2.5rem)] ${panelAnimClass}`}
           >
             <div className="grid items-start gap-8 min-[880px]:grid-cols-[1.45fr_1fr]">
               <div>
@@ -93,10 +165,7 @@ export function SpeciesSection() {
                   {activeSpecies.title}
                 </h3>
                 {activeSpecies.paragraphs.map((para, idx) => (
-                  <p
-                    key={idx}
-                    className="mb-4 max-w-[66ch] text-[#ded6c9] last:mb-0"
-                  >
+                  <p key={idx} className="mb-4 max-w-[66ch] text-[#ded6c9] last:mb-0">
                     {para}
                   </p>
                 ))}
@@ -174,7 +243,7 @@ export function SpeciesSection() {
             <Fragment key={source.href}>
               {idx > 0 ? " · " : null}
               <a
-                className="text-amber-light underline underline-offset-[3px] decoration-1 transition-colors duration-200 hover:text-cream"
+                className="text-amber-light underline underline-offset-[3px] decoration-1 transition-colors duration-150 ease-out hover-fine:text-cream"
                 href={source.href}
                 target="_blank"
                 rel="noopener noreferrer"

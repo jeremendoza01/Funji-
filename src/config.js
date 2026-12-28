@@ -28,7 +28,6 @@ export const NAV_ITEMS = [
   { id: "especies", label: "Especies" },
   { id: "cultivo", label: "Cultivo" },
   { id: "productos", label: "Catálogo" },
-  { id: "taller", label: "Taller" },
   { id: "faq", label: "Preguntas" },
   { id: "contacto", label: "Contacto" },
 ];
