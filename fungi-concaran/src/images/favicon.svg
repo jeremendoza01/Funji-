@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fungi Concarán">
+  <circle cx="32" cy="32" r="30" fill="#120f0b" stroke="#eab063" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#eab063" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Canopy & Trunk -->
+  <path d="M32 37V22M32 27c-5-2-9-6-10-10M32 25c5-2 9-6 10-10M32 22c-3-4-5-7-4-11M32 22c3-4 5-7 4-11M25 23c-4 0-7 2-9 5M39 23c4 0 7 2 9 5"
+        fill="none" stroke="#f5efe6" stroke-width="2" stroke-linecap="round"/>
+  <!-- Horizon line -->
+  <path d="M12 37h40" stroke="#eab063" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Mushroom caps flanking trunk -->
+  <path d="M17 36c0-4 3-6.5 6.5-6.5S30 32 30 36Z" fill="#eab063"/>
+  <path d="M35 36c0-3.2 2.4-5.2 5.2-5.2S45.5 32.8 45.5 36Z" fill="#8ab880"/>
+  <!-- Mycelium roots -->
+  <path d="M32 37v15M32 41c-5 2-9 5-13 8M32 41c5 2 9 5 13 8M32 45c-4 2-6 5-7 8M32 45c4 2 6 5 7 8M25 44c-4 0-7 1-10 0M39 44c4 0 7 1 10 0"
+        fill="none" stroke="#eab063" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

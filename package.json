@@ -1,0 +1,7 @@
+{
+  "name": "fungi-concaran",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  }
+}
