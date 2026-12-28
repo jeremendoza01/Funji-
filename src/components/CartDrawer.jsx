@@ -96,7 +96,7 @@ export function CartDrawer({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5">
+            <div className="flex-1 overflow-x-hidden overflow-y-auto p-5">
               <p className="mb-4 flex gap-2.5 rounded-[12px] bg-surface px-4 py-[0.85rem] text-[0.9rem] text-muted">
                 <i className="fa-solid fa-circle-info mt-1 text-amber-light" aria-hidden="true" />
                 <span>

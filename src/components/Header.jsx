@@ -130,17 +130,24 @@ export function Header({
             className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.95]"
           >
             <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence>
               {cartCount > 0 ? (
                 <motion.span
-                  key={`${cartCount}-${bumpKey}`}
+                  key="cart-badge"
                   initial={{ scale: 0.72, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.72, opacity: 0 }}
-                  transition={{ type: "spring", visualDuration: 0.28, bounce: 0.35 }}
+                  transition={{ type: "spring", visualDuration: 0.26, bounce: 0.3 }}
                   className="absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent tabular-nums"
                 >
-                  {cartCount}
+                  <motion.span
+                    key={`${cartCount}-${bumpKey}`}
+                    initial={{ scale: 1.25 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", visualDuration: 0.24, bounce: 0.25 }}
+                  >
+                    {cartCount}
+                  </motion.span>
                 </motion.span>
               ) : null}
             </AnimatePresence>

@@ -32,9 +32,8 @@ export function CultivoSection() {
             Cómo se cultivan nuestros hongos
           </h2>
           <p className="text-muted">
-            Los hongos que producimos son <strong className="text-ink">saprófitos primarios</strong>: organismos
-            descomponedores que transforman materia vegetal rica en lignina y celulosa en alimento funcional, sin tierra
-            fértil ni químicos sintéticos.
+            Cultivamos hongos <strong className="text-ink">saprófitos primarios</strong> sobre materia vegetal limpia,
+            sin tierra ni químicos sintéticos.
           </p>
         </Reveal>
 
@@ -76,11 +75,9 @@ export function CultivoSection() {
 
         {/* Tabla técnica verificada */}
         <Reveal className="mt-11 overflow-hidden rounded-[20px] border border-line bg-surface">
-          <div className="border-b border-line px-6 pt-[1.4rem] pb-4">
-            <h3 className="mb-1 font-brand text-[1.35rem]">Parámetros técnicos de cultivo por especie</h3>
-            <p className="text-[0.94rem] text-muted">
-              Rangos reales de referencia utilizados en fungicultura controlada sobre sustratos lignocelulósicos.
-            </p>
+          <div className="border-b border-line px-6 pt-[1.3rem] pb-3.5">
+            <h3 className="mb-0.5 font-brand text-[1.3rem]">Parámetros técnicos por especie</h3>
+            <p className="text-[0.9rem] text-muted">Referencia rápida de cultivo agroecológico.</p>
           </div>
           <div
             className="overflow-x-auto"

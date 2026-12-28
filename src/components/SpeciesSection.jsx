@@ -104,13 +104,13 @@ export function SpeciesSection() {
             Los hongos que cultivamos
           </h2>
           <p className="text-muted">
-            Información verificada en literatura científica e instituciones de referencia sobre los compuestos
-            bioactivos, propiedades nutricionales y usos de cada especie de nuestro cultivo.
+            Lo esencial de cada especie en un vistazo, con papers abiertos y fuentes institucionales si querés
+            profundizar.
           </p>
         </Reveal>
 
         <Reveal>
-          {/* Tabs con indicador clip-path sincronizado (CSS compositor, sin layout jank) */}
+          {/* Tabs con indicador clip-path sincronizado */}
           <div className="mb-6 flex justify-center">
             <div
               ref={listRef}
@@ -162,7 +162,7 @@ export function SpeciesSection() {
             </div>
           </div>
 
-          {/* Crossfade direccional con AnimatePresence popLayout (estilo motion.dev) */}
+          {/* Crossfade direccional con AnimatePresence popLayout */}
           <div className="relative overflow-hidden rounded-[20px] border border-line bg-surface">
             <AnimatePresence mode="popLayout" initial={false} custom={customState}>
               <motion.div
@@ -177,28 +177,37 @@ export function SpeciesSection() {
                 id={`panel-${activeSpecies.id}`}
                 aria-labelledby={`tab-${activeSpecies.id}`}
                 tabIndex={0}
-                className="p-[clamp(1.35rem,4vw,2.5rem)]"
+                className="p-[clamp(1.35rem,3.6vw,2.2rem)]"
               >
-                <div className="grid items-start gap-8 min-[880px]:grid-cols-[1.45fr_1fr]">
+                <div className="grid items-center gap-7 min-[880px]:grid-cols-[1.2fr_1fr]">
                   <div>
-                    <p className="mb-2 font-mono text-[0.8rem] tracking-[0.06em] text-amber-light uppercase">
+                    <p className="mb-2 font-mono text-[0.78rem] tracking-[0.06em] text-amber-light uppercase">
                       {activeSpecies.latin}
                     </p>
-                    <h3 className="mb-4 font-brand text-[clamp(1.45rem,3.8vw,1.95rem)]">
+                    <h3 className="mb-3 font-brand text-[clamp(1.45rem,3.6vw,1.9rem)]">
                       {activeSpecies.title}
                     </h3>
-                    {activeSpecies.paragraphs.map((para, idx) => (
-                      <p key={idx} className="mb-4 max-w-[66ch] text-[#ded6c9] last:mb-0">
-                        {para}
-                      </p>
-                    ))}
+                    <p className="max-w-[58ch] text-[#ded6c9]">{activeSpecies.summary}</p>
+
+                    {activeSpecies.paper ? (
+                      <a
+                        href={activeSpecies.paper.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-4 py-2 text-[0.86rem] text-amber-light no-underline transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light/60 hover-fine:text-cream active:scale-[0.98]"
+                      >
+                        <i className="fa-solid fa-file-lines text-[0.85em]" aria-hidden="true" />
+                        <span>{activeSpecies.paper.label}</span>
+                        <i className="fa-solid fa-arrow-up-right-from-square text-[0.72em]" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
 
-                  <ul className="grid content-start gap-[0.7rem]">
+                  <ul className="grid content-start gap-2.5">
                     {activeSpecies.facts.map((fact) => (
                       <li
                         key={fact.label}
-                        className="flex items-start gap-[0.85rem] rounded-[12px] border border-line bg-surface-2 px-[1.05rem] py-[0.95rem] text-[0.94rem]"
+                        className="flex items-start gap-3 rounded-[12px] border border-line bg-surface-2 px-4 py-3 text-[0.92rem]"
                       >
                         <i
                           className={`${fact.icon} mt-1 w-5 shrink-0 text-center ${activeSpecies.factIconClass}`}
@@ -216,54 +225,50 @@ export function SpeciesSection() {
           </div>
         </Reveal>
 
-        {/* Doble extracción explicada */}
+        {/* Doble extracción resumida */}
         <Reveal
-          className="mt-8 grid items-center gap-6 rounded-[20px] border border-amber-light/25 p-[clamp(1.35rem,3.5vw,2.2rem)] min-[860px]:grid-cols-[1fr_1.25fr]"
+          className="mt-7 grid items-center gap-5 rounded-[20px] border border-amber-light/25 p-[clamp(1.25rem,3vw,1.85rem)] min-[860px]:grid-cols-[0.95fr_1.35fr]"
           style={{
             background: "linear-gradient(135deg, rgba(212, 140, 62, 0.08), rgba(29, 25, 20, 0.95))",
           }}
         >
           <div>
-            <p className="font-mono text-[0.73rem] tracking-[0.09em] text-muted uppercase">
-              <i className="fa-solid fa-flask mr-1.5" aria-hidden="true" /> Ciencia detrás de nuestros goteros
+            <p className="font-mono text-[0.72rem] tracking-[0.09em] text-muted uppercase">
+              <i className="fa-solid fa-flask mr-1.5" aria-hidden="true" /> Ciencia detrás de los goteros
             </p>
-            <h3 className="mt-[0.35rem] mb-[0.65rem] font-brand text-[clamp(1.3rem,3vw,1.65rem)]">
-              ¿Por qué hacemos doble extracción?
+            <h3 className="mt-1 mb-2 font-brand text-[clamp(1.25rem,2.8vw,1.55rem)]">
+              ¿Por qué doble extracción?
             </h3>
-            <p className="max-w-[60ch] text-muted">
-              Las paredes celulares de los hongos están formadas por <strong className="text-ink">quitina</strong>, una
-              fibra que nuestro sistema digestivo no rompe con facilidad en frío. Además, sus compuestos bioactivos no se
-              disuelven todos en el mismo medio.
+            <p className="text-[0.94rem] text-muted">
+              La <strong className="text-ink">quitina</strong> fúngica no se digiere en frío y cada activo se disuelve
+              en un medio distinto.
             </p>
           </div>
 
-          <div className="grid gap-[0.9rem] min-[860px]:grid-cols-2">
-            <div className="rounded-[12px] border border-line bg-bg/55 px-[1.15rem] py-4">
-              <span className="mb-[0.45rem] inline-block rounded-full bg-amber-light/16 px-[0.65rem] py-[0.2rem] font-mono text-[0.72rem] font-semibold tracking-[0.06em] text-amber-light uppercase">
-                Fase 1 · Acuosa (caliente)
+          <div className="grid gap-3 min-[860px]:grid-cols-2">
+            <div className="rounded-[12px] border border-line bg-bg/55 px-4 py-3.5">
+              <span className="mb-1.5 inline-block rounded-full bg-amber-light/16 px-2.5 py-[0.18rem] font-mono text-[0.7rem] font-semibold tracking-[0.06em] text-amber-light uppercase">
+                Fase 1 · Acuosa
               </span>
-              <p className="text-[0.93rem] text-[#ded6c9]">
-                La decocción controlada en agua rompe la quitina y extrae los{" "}
-                <strong className="text-ink">polisacáridos β-glucanos</strong> hidrosolubles, clave para la
-                inmunomodulación.
+              <p className="text-[0.9rem] text-[#ded6c9]">
+                El calor rompe la quitina y libera los <strong className="text-ink">β-glucanos</strong> hidrosolubles.
               </p>
             </div>
 
-            <div className="rounded-[12px] border border-line bg-bg/55 px-[1.15rem] py-4">
-              <span className="mb-[0.45rem] inline-block rounded-full bg-reishi/18 px-[0.65rem] py-[0.2rem] font-mono text-[0.72rem] font-semibold tracking-[0.06em] text-reishi-light uppercase">
+            <div className="rounded-[12px] border border-line bg-bg/55 px-4 py-3.5">
+              <span className="mb-1.5 inline-block rounded-full bg-reishi/18 px-2.5 py-[0.18rem] font-mono text-[0.7rem] font-semibold tracking-[0.06em] text-reishi-light uppercase">
                 Fase 2 · Hidroalcohólica
               </span>
-              <p className="text-[0.93rem] text-[#ded6c9]">
-                La maceración en alcohol alimentario extrae{" "}
-                <strong className="text-ink">triterpenos (ácidos ganodéricos), hericenonas, esteroles y fenoles</strong>,
-                insolubles en agua, y conserva el extracto sin aditivos sintéticos.
+              <p className="text-[0.9rem] text-[#ded6c9]">
+                Extrae <strong className="text-ink">triterpenos, hericenonas y fenoles</strong>, y conserva el extracto
+                sin aditivos.
               </p>
             </div>
           </div>
         </Reveal>
 
-        <p className="mt-7 text-center text-[0.94rem] text-muted">
-          Fuentes científicas de referencia:{" "}
+        <p className="mt-6 text-center text-[0.92rem] text-muted">
+          Documentación y fuentes institucionales:{" "}
           {SCIENTIFIC_SOURCES.map((source, idx) => (
             <Fragment key={source.href}>
               {idx > 0 ? " · " : null}

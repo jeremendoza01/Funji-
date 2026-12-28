@@ -6,44 +6,26 @@ export const SPECIES_LIST = [
     factIconClass: "text-reishi",
     latin: "Ganoderma lucidum · Adaptógeno e inmunomodulador",
     title: "Reishi, el hongo de la longevidad",
-    paragraphs: [
+    summary: (
       <>
-        Conocido como <em>Lingzhi</em> en la fitoterapia oriental, el <strong className="text-ink">Reishi</strong> es un
-        hongo políporo de textura leñosa y sabor amargo: no se consume en cocina, sino en{" "}
-        <strong className="text-ink">extractos concentrados</strong>. Su eficacia está respaldada por dos grandes
-        familias bioactivas: los <strong className="text-ink">polisacáridos β-(1→3)/(1→6)-glucanos</strong> (que
-        interactúan con receptores inmunitarios como Dectin-1 en macrófagos y células NK) y los{" "}
-        <strong className="text-ink">triterpenos (ácidos ganodéricos)</strong>, responsables de su perfil
-        antiinflamatorio y hepatoprotector.
-      </>,
-      <>
-        La evidencia clínica y preclínica destaca su rol como <strong className="text-ink">inmunomodulador</strong>{" "}
-        (equilibra las defensas sin hiperestimularlas), <strong className="text-ink">adaptógeno</strong> frente al
-        estrés crónico y el descanso nocturno, antioxidante y apoyo metabólico. En oncología integrativa (documentado en
-        los resúmenes PDQ del Instituto Nacional del Cáncer), suele investigarse como complemento para la calidad de
-        vida, siempre bajo supervisión médica.
-      </>,
-    ],
+        De textura leñosa y sabor amargo, se toma en <strong className="text-ink">doble extracto</strong> para
+        aprovechar sus <strong className="text-ink">β-glucanos</strong> y{" "}
+        <strong className="text-ink">triterpenos</strong>. Es el adaptógeno de referencia para equilibrar defensas,
+        bajar el estrés y acompañar el descanso nocturno.
+      </>
+    ),
+    paper: {
+      label: "Food Sci Nutr (2025) · Revisión de bioactivos de Ganoderma lucidum",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12256279/",
+    },
     facts: [
-      {
-        icon: "fa-solid fa-atom",
-        label: "Compuestos clave:",
-        text: "β-glucanos (ganoderán) y ácidos ganodéricos.",
-      },
-      {
-        icon: "fa-solid fa-droplet",
-        label: "Cómo se toma:",
-        text: "Doble extracto hidroalcohólico (gotero 60 ml).",
-      },
-      {
-        icon: "fa-solid fa-moon",
-        label: "Foco funcional:",
-        text: "Inmunidad, manejo del estrés, descanso y protección antioxidante.",
-      },
+      { icon: "fa-solid fa-atom", label: "Bioactivos:", text: "β-glucanos y ácidos ganodéricos." },
+      { icon: "fa-solid fa-droplet", label: "Formato:", text: "Doble extracto en gotero de 60 ml." },
+      { icon: "fa-solid fa-moon", label: "Foco:", text: "Inmunidad, estrés, descanso y antioxidantes." },
       {
         icon: "fa-solid fa-triangle-exclamation",
-        label: "Precaución:",
-        text: "Consultar con médico si tomás anticoagulantes o inmunosupresores.",
+        label: "Cuidado:",
+        text: "Consultar si tomás anticoagulantes o inmunosupresores.",
       },
     ],
   },
@@ -54,45 +36,22 @@ export const SPECIES_LIST = [
     factIconClass: "text-cream",
     latin: "Hericium erinaceus · Neurotrófico y comestible gourmet",
     title: "Melena de León, aliado del sistema nervioso",
-    paragraphs: [
+    summary: (
       <>
-        De inconfundible apariencia blanca y cascada de espinas suaves,{" "}
-        <strong className="text-ink">
-          <em>Hericium erinaceus</em>
-        </strong>{" "}
-        combina una gastronomía delicada —su textura fibrosa y sabor suave recuerdan a frutos de mar al saltearlo— con
-        una química única en el reino fungi. Contiene dos grupos de compuestos de bajo peso molecular capaces de
-        atravesar la barrera hematoencefálica: <strong className="text-ink">hericenonas</strong> (en el cuerpo
-        fructífero) y <strong className="text-ink">erinacinas</strong> (en el micelio).
-      </>,
-      <>
-        Estudios experimentales y ensayos clínicos en adultos con deterioro cognitivo leve muestran que estos
-        metabolitos estimulan la síntesis del <strong className="text-ink">Factor de Crecimiento Nervioso (NGF)</strong>,
-        apoyando la neuroplasticidad, la memoria y la concentración. Además, sus polisacáridos se estudian por su acción
-        protectora sobre la mucosa gástrica y el <strong className="text-ink">eje intestino-cerebro</strong>.
-      </>,
-    ],
+        Combina una cocina delicada (textura fibrosa similar a frutos de mar) con{" "}
+        <strong className="text-ink">hericenonas y erinacinas</strong>, compuestos estudiados por estimular el{" "}
+        <strong className="text-ink">Factor de Crecimiento Nervioso (NGF)</strong>, la memoria y la salud digestiva.
+      </>
+    ),
+    paper: {
+      label: "Nutrients (2025) · Potencial neuroprotector de Hericium erinaceus",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030463/",
+    },
     facts: [
-      {
-        icon: "fa-solid fa-brain",
-        label: "Compuestos clave:",
-        text: "Hericenonas, erinacinas y polisacáridos β-glucanos.",
-      },
-      {
-        icon: "fa-solid fa-utensils",
-        label: "Uso dual:",
-        text: "Exquisito en cocina (a la plancha o manteca) y en extracto funcional.",
-      },
-      {
-        icon: "fa-solid fa-lightbulb",
-        label: "Foco funcional:",
-        text: "Claridad mental, memoria, salud digestiva y sistema nervioso.",
-      },
-      {
-        icon: "fa-solid fa-tree",
-        label: "Cultivo:",
-        text: "Crece sobre aserrín de maderas duras suplementado con alta humedad.",
-      },
+      { icon: "fa-solid fa-brain", label: "Bioactivos:", text: "Hericenonas, erinacinas y β-glucanos." },
+      { icon: "fa-solid fa-utensils", label: "Uso dual:", text: "Exquisito a la plancha y en extracto." },
+      { icon: "fa-solid fa-lightbulb", label: "Foco:", text: "Memoria, claridad mental y eje digestivo." },
+      { icon: "fa-solid fa-tree", label: "Sustrato:", text: "Aserrín de maderas duras con alta humedad." },
     ],
   },
   {
@@ -101,45 +60,24 @@ export const SPECIES_LIST = [
     activeTabClass: "border-amber bg-amber text-on-accent",
     factIconClass: "text-amber-light",
     latin: "Lentinula edodes · Gastronomía umami y salud cardiovascular",
-    title: "Shiitake, intensidad culinaria y nutracéutica",
-    paragraphs: [
+    title: "Shiitake, intensidad umami y nutracéutica",
+    summary: (
       <>
-        Es la segunda seta más cultivada del planeta y un pilar de la cocina asiática gracias a su profundo sabor{" "}
-        <strong className="text-ink">umami</strong> (rico en glutamatos y guanilato naturales). En nutrición funcional
-        sobresale por el <strong className="text-ink">lentinano</strong>, un β-glucano de alto peso molecular
-        ampliamente estudiado por su modulación de linfocitos T y células <em>natural killer</em>, aprobado en Japón como
-        coadyuvante inmunológico en ámbito hospitalario.
-      </>,
-      <>
-        Además contiene <strong className="text-ink">eritadenina</strong> —un compuesto estudiado científicamente por
-        favorecer el metabolismo del colesterol plasmático— junto a cobre, selenio, zinc, vitaminas del complejo B y{" "}
-        <strong className="text-ink">ergosterol</strong>, que al exponerse a luz UV se convierte en{" "}
-        <strong className="text-ink">vitamina D2</strong> biodisponible.{" "}
-        <strong className="text-ink">Dato de seguridad:</strong> debe consumirse siempre bien cocido (nunca crudo), ya
-        que el lentinano termolábil puede provocar una reacción cutánea pasajera en personas sensibles.
-      </>,
-    ],
+        Clásico de sabor profundo y carnoso, destaca por el <strong className="text-ink">lentinano</strong>{" "}
+        (inmunomodulador), la <strong className="text-ink">eritadenina</strong> (perfil lipídico) y el{" "}
+        <strong className="text-ink">ergosterol</strong> (precursor de vitamina D2). Debe consumirse siempre bien
+        cocido.
+      </>
+    ),
+    paper: {
+      label: "Int J Mol Sci (2022) · Polisacáridos inmunomoduladores de Lentinula edodes",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9409024/",
+    },
     facts: [
-      {
-        icon: "fa-solid fa-shield-heart",
-        label: "Compuestos clave:",
-        text: "Lentinano (β-glucano), eritadenina y ergosterol (precursor vit. D2).",
-      },
-      {
-        icon: "fa-solid fa-bowl-food",
-        label: "En cocina:",
-        text: "Salteados, risottos, caldos intensos y nuestra conserva en aceite de oliva.",
-      },
-      {
-        icon: "fa-solid fa-fire-burner",
-        label: "Regla clave:",
-        text: "Cocinar siempre por completo (más de 10 min) para liberar sabor y evitar sensibilidad.",
-      },
-      {
-        icon: "fa-solid fa-seedling",
-        label: "Minerales:",
-        text: "Fuente destacada de selenio, cobre, zinc y fibra prebiótica.",
-      },
+      { icon: "fa-solid fa-shield-heart", label: "Bioactivos:", text: "Lentinano, eritadenina y ergosterol (vit. D2)." },
+      { icon: "fa-solid fa-bowl-food", label: "En cocina:", text: "Salteados, caldos intensos y conserva en oliva." },
+      { icon: "fa-solid fa-fire-burner", label: "Regla clave:", text: "Cocinar siempre +10 min (nunca crudo)." },
+      { icon: "fa-solid fa-seedling", label: "Minerales:", text: "Selenio, cobre, zinc y fibra prebiótica." },
     ],
   },
   {
@@ -149,43 +87,23 @@ export const SPECIES_LIST = [
     factIconClass: "text-moss-light",
     latin: "Pleurotus ostreatus · Seta ostra clásica y proteína vegetal",
     title: "Gírgola Gris, versátil, nutritiva y sustentable",
-    paragraphs: [
+    summary: (
       <>
-        La <strong className="text-ink">gírgola gris u ostra</strong> es la especie insignia de la fungicultura
-        agroecológica argentina, respaldada por décadas de investigación del{" "}
-        <strong className="text-ink">CONICET y el INTA</strong>. Aporta entre un{" "}
-        <strong className="text-ink">20% y 30% de proteína en base seca</strong> con buena digestibilidad, muy bajo
-        sodio, fibra dietética, hierro, potasio, fósforo y vitaminas del complejo B (B1, B2, B3 y B5).
-      </>,
-      <>
-        Desde el punto de vista funcional destaca por el <strong className="text-ink">pleurán</strong> (un
-        β-(1→3)/(1→6)-glucano evaluado en ensayos clínicos por su apoyo frente a infecciones respiratorias recurrentes),
-        el antioxidante <strong className="text-ink">ergotioneína</strong> y trazas naturales de{" "}
-        <strong className="text-ink">lovastatina</strong>, asociadas al equilibrio lipídico. Su carne tierna absorbe
-        especias de maravilla y es base de milanesas, pastas, tacos y conservas.
-      </>,
-    ],
+        Insignia de la fungicultura agroecológica argentina (CONICET/INTA): aporta{" "}
+        <strong className="text-ink">20–30% de proteína en peso seco</strong>, bajo sodio,{" "}
+        <strong className="text-ink">pleurán</strong> y antioxidantes. Su carne tierna se luce en milanesas, pastas y
+        conservas.
+      </>
+    ),
+    paper: {
+      label: "Nutrients (2020) · Revisión clínica de Pleurotus ostreatus",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7230384/",
+    },
     facts: [
-      {
-        icon: "fa-solid fa-dumbbell",
-        label: "Perfil nutricional:",
-        text: "20–30% proteína (peso seco), fibra prebiótica y muy bajo sodio.",
-      },
-      {
-        icon: "fa-solid fa-lungs",
-        label: "Compuestos clave:",
-        text: "Pleurán (β-glucano), ergotioneína y trazas de lovastatina natural.",
-      },
-      {
-        icon: "fa-solid fa-temperature-low",
-        label: "Fructificación:",
-        text: "Clima templado-fresco (14–22 °C) sobre paja o viruta pasteurizada.",
-      },
-      {
-        icon: "fa-solid fa-leaf",
-        label: "Huella ambiental:",
-        text: "Alta eficiencia biológica aprovechando residuos vegetales locales.",
-      },
+      { icon: "fa-solid fa-dumbbell", label: "Nutrición:", text: "20–30% proteína (peso seco) y bajo sodio." },
+      { icon: "fa-solid fa-lungs", label: "Bioactivos:", text: "Pleurán (β-glucano) y ergotioneína." },
+      { icon: "fa-solid fa-temperature-low", label: "Clima:", text: "Templado-fresco (14–22 °C) sobre paja." },
+      { icon: "fa-solid fa-leaf", label: "Impacto:", text: "Alta eficiencia aprovechando residuos locales." },
     ],
   },
   {
@@ -193,48 +111,25 @@ export const SPECIES_LIST = [
     label: "Gírgola Rosada",
     activeTabClass: "border-rosada bg-rosada text-on-accent",
     factIconClass: "text-rosada",
-    latin: "Pleurotus djamor · Especie neotropical rica en antioxidantes",
+    latin: "Pleurotus djamor · Especie cálida rica en antioxidantes",
     title: "Gírgola Rosada, color coral y sabor crocante",
-    paragraphs: [
+    summary: (
       <>
-        Pariente subtropical de la gírgola ostra,{" "}
-        <strong className="text-ink">
-          <em>Pleurotus djamor</em>
-        </strong>{" "}
-        sorprende por su intenso color coral-salmón y su asombrosa velocidad de colonización en climas cálidos (22–28
-        °C). Estudios bromatológicos confirman su aporte de{" "}
-        <strong className="text-ink">25% a 30% de proteínas sobre base seca</strong> —incluyendo aminoácidos esenciales
-        como triptófano y fenilalanina—, fibra prebiótica y bajo tenor graso con predominio de ácidos grasos insaturados
-        (oleico y linoleico).
-      </>,
-      <>
-        Investigaciones fitoquímicas resaltan su elevada <strong className="text-ink">capacidad antioxidante</strong>{" "}
-        gracias a compuestos fenólicos, flavonoides y fitoesteroles. Aunque al cocinarse su color rosado se suaviza a un
-        dorado cálido, desarrolla una <strong className="text-ink">textura firme y crocante</strong> con notas ahumadas
-        que muchos eligen como alternativa vegetal al panceta.
-      </>,
-    ],
+        Pariente subtropical de rápido crecimiento (22–28 °C), rica en{" "}
+        <strong className="text-ink">proteínas (25–30% peso seco)</strong> y{" "}
+        <strong className="text-ink">antioxidantes fenólicos</strong>. Dorada a fuego fuerte logra bordes crocantes y
+        suaves notas ahumadas.
+      </>
+    ),
+    paper: {
+      label: "Scientific Reports (2025) · Potencial terapéutico de Pleurotus djamor",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12122881/",
+    },
     facts: [
-      {
-        icon: "fa-solid fa-wand-magic-sparkles",
-        label: "Capacidad antioxidante:",
-        text: "Alta concentración de fenoles, flavonoides y fitoesteroles.",
-      },
-      {
-        icon: "fa-solid fa-sun",
-        label: "Clima cálido:",
-        text: "Coloniza y fructifica rápido entre 22 y 28 °C con 85–95% de humedad.",
-      },
-      {
-        icon: "fa-solid fa-fire",
-        label: "En la sartén:",
-        text: "Dorada a fuego fuerte logra bordes crocantes y notas ligeramente ahumadas.",
-      },
-      {
-        icon: "fa-solid fa-clock",
-        label: "Frescura:",
-        text: "Especie delicada; ideal consumir pronto o conservar en aceite de oliva.",
-      },
+      { icon: "fa-solid fa-wand-magic-sparkles", label: "Antioxidantes:", text: "Alta densidad de fenoles y flavonoides." },
+      { icon: "fa-solid fa-sun", label: "Clima cálido:", text: "Fructifica rápido entre 22 y 28 °C." },
+      { icon: "fa-solid fa-fire", label: "En la sartén:", text: "Bordes crocantes con notas ahumadas." },
+      { icon: "fa-solid fa-clock", label: "Frescura:", text: "Ideal consumir pronto o conservar en oliva." },
     ],
   },
 ];
