@@ -1,4 +1,4 @@
-import { waLink } from "../config";
+import { waLink, scrollToTop } from "../config";
 
 export function FloatingControls({ showToTop }) {
   return (
@@ -17,17 +17,20 @@ export function FloatingControls({ showToTop }) {
         <i className="fa-brands fa-whatsapp" aria-hidden="true" />
       </a>
 
-      <a
-        href="#top"
+      <button
+        type="button"
+        onClick={scrollToTop}
         aria-label="Volver arriba"
-        className={`fixed right-[21px] bottom-[5.4rem] z-[90] inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface/92 text-[1.08rem] text-ink no-underline transition-all duration-300 ease-smooth hover:border-amber-light hover:text-amber-light ${
+        aria-hidden={!showToTop}
+        tabIndex={showToTop ? 0 : -1}
+        className={`fixed right-[21px] bottom-[5.4rem] z-[90] inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-surface/92 text-[1.08rem] text-ink transition-all duration-300 ease-smooth hover:border-amber-light hover:text-amber-light ${
           showToTop
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-2.5 opacity-0"
         }`}
       >
         <i className="fa-solid fa-arrow-up" aria-hidden="true" />
-      </a>
+      </button>
     </>
   );
 }

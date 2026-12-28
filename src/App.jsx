@@ -110,6 +110,7 @@ export default function App() {
 
   return (
     <>
+      <div id="top" />
       <a
         href="#main"
         className="fixed -top-20 left-4 z-[1000] rounded-[12px] bg-amber-light px-[1.1rem] py-3 font-bold text-on-accent no-underline transition-[top] duration-200 focus:top-4"

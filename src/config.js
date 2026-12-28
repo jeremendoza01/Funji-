@@ -17,6 +17,13 @@ export function openWhatsApp(text = DEFAULT_WA_MESSAGE) {
   window.open(waLink(text), "_blank", "noopener,noreferrer");
 }
 
+export function scrollToTop() {
+  const reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+}
+
 export const NAV_ITEMS = [
   { id: "especies", label: "Especies" },
   { id: "cultivo", label: "Cultivo" },

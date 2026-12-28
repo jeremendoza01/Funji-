@@ -1,4 +1,4 @@
-import { CONFIG, waLink } from "../config";
+import { CONFIG, waLink, scrollToTop } from "../config";
 import { SCIENTIFIC_SOURCES } from "../data/content";
 
 const FOOTER_LINKS = [
@@ -16,7 +16,14 @@ export function Footer() {
     <footer className="border-t border-line bg-[#090806] pt-14 pb-6 text-[0.94rem] text-muted">
       <div className="mx-auto grid w-[min(100%-2rem,1180px)] grid-cols-1 justify-items-center gap-8 text-center min-[720px]:grid-cols-[1.35fr_1fr_1fr] min-[720px]:justify-items-start min-[720px]:text-left">
         <div>
-          <a href="#top" className="inline-flex items-center gap-[0.7rem] rounded-full no-underline">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTop();
+            }}
+            className="inline-flex items-center gap-[0.7rem] rounded-full no-underline"
+          >
             <img
               src="/images/logo-mark.jpg"
               alt=""

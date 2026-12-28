@@ -48,17 +48,6 @@ export const TALLER_ITEMS = [
     zoomLabel: "Ver logo",
     kicker: "Identidad visual",
     title: "Emblema Fungi Concarán",
-    desc: (
-      <>
-        Nuestro símbolo integra el árbol de la vida, la red subterránea de micelio y nuestros hongos medicinales.{" "}
-        <a
-          className="text-amber-light underline underline-offset-[3px] decoration-1 transition-colors duration-200 hover:text-cream"
-          href="/images/logo-full.jpg"
-          download="logo-fungi-concaran.jpg"
-        >
-          Descargar logo
-        </a>
-      </>
-    ),
+    desc: "Nuestro símbolo integra el árbol de la vida, la red subterránea de micelio y nuestros hongos medicinales.",
   },
 ];

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { CONFIG, NAV_ITEMS } from "../config";
+import { CONFIG, NAV_ITEMS, scrollToTop } from "../config";
 
 export function Header({
   isScrolled,
@@ -35,10 +35,7 @@ export function Header({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header
-      id="top"
-      className="fixed inset-x-0 top-0 z-[100] h-[76px] bg-gradient-to-b from-bg/75 to-transparent transition-colors duration-300"
-    >
+    <header className="fixed inset-x-0 top-0 z-[100] h-[76px] bg-gradient-to-b from-bg/75 to-transparent transition-colors duration-300">
       {/* Fondo glassmorphism al scrollear */}
       <div
         aria-hidden="true"
@@ -50,6 +47,11 @@ export function Header({
       <div className="mx-auto flex h-full w-[min(100%-2rem,1180px)] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            closeMenu();
+            scrollToTop();
+          }}
           aria-label="Fungi Concarán, volver al inicio"
           className="inline-flex items-center gap-2.5 rounded-full no-underline lg:justify-self-start"
         >
