@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Fungi Concarán: Humus nocturno, ocre espora, terracota Reishi y musgo serrano */
+  --color-bg: #0f0d0a;
+  --color-bg-2: #16130f;
+  --color-surface: #1d1914;
+  --color-surface-2: #26211a;
+  --color-ink: #f5efe6;
+  --color-muted: #b8ae9e;
+  --color-line: rgba(245, 239, 230, 0.1);
+
+  --color-amber: #d48c3e;
+  --color-amber-light: #eab063;
+  --color-moss: #6d9b65;
+  --color-moss-light: #93c48a;
+  --color-reishi: #d45d43;
+  --color-reishi-light: #f08a73;
+  --color-rosada: #e07b8a;
+  --color-cream: #efe2cb;
+  --color-slate-tone: #a8b7ba;
+  --color-danger: #ff7a7a;
+  --color-on-accent: #161008;
+
+  /* Tipografías */
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-brand: "Fraunces", Georgia, serif;
+  --font-mono: "Sometype Mono", ui-monospace, monospace;
+
+  /* Sombras & Easing */
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.5);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Animaciones */
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-fast: fade 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop: pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-pop-fast: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-bump: bump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-float: float 2.2s ease-in-out infinite;
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-glow: glow 9s ease-in-out infinite alternate;
+  --animate-ping-soft: ping-soft 2.8s ease-out infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-brand);
+    line-height: 1.15;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-amber-light);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amber-light);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  dialog {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  dialog::backdrop {
+    background: rgba(6, 5, 4, 0.78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Fondos compuestos con gradientes e imagen */
+.hero-bg {
+  background:
+    linear-gradient(180deg, rgba(15, 13, 10, 0.72) 0%, rgba(15, 13, 10, 0.56) 48%, #0f0d0a 100%),
+    url("/images/hero-fungi.jpg") center / cover no-repeat;
+}
+
+.contact-bg {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(212, 140, 62, 0.14), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(109, 155, 101, 0.12), transparent 45%),
+    #16130f;
+}
+
+/* Select con flecha personalizada */
+.select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b8ae9e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* Keyframes */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes glow {
+  to {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

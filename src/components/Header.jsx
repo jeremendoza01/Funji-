@@ -1,0 +1,154 @@
+import { useEffect, useRef } from "react";
+import { CONFIG, NAV_ITEMS } from "../config";
+
+export function Header({
+  isScrolled,
+  activeSection,
+  menuOpen,
+  setMenuOpen,
+  cartCount,
+  bumpKey,
+  onOpenCart,
+}) {
+  const menuBtnRef = useRef(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen, setMenuOpen]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [setMenuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header
+      id="top"
+      className="fixed inset-x-0 top-0 z-[100] h-[76px] bg-gradient-to-b from-bg/75 to-transparent transition-colors duration-300"
+    >
+      {/* Fondo glassmorphism al scrollear */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 bg-bg/88 backdrop-blur-md shadow-[0_1px_0_rgba(245,239,230,0.1)] transition-opacity duration-300 ${
+          isScrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
+
+      <div className="mx-auto flex h-full w-[min(100%-2rem,1180px)] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <a
+          href="#top"
+          aria-label="Fungi Concarán, volver al inicio"
+          className="inline-flex items-center gap-2.5 rounded-full no-underline lg:justify-self-start"
+        >
+          <img
+            src="/images/logo-mark.jpg"
+            alt=""
+            width={48}
+            height={48}
+            className="h-[42px] w-[42px] rounded-full border-[1.5px] border-amber-light/45 bg-[#120f0b] object-cover sm:h-12 sm:w-12"
+          />
+          <span className="flex flex-col leading-[1.05]">
+            <span className="font-brand text-[1.15rem] font-bold tracking-[-0.01em] text-ink sm:text-[1.32rem]">
+              {CONFIG.brand}
+            </span>
+            <span className="mt-[0.18rem] font-mono text-[0.62rem] tracking-[0.16em] text-amber-light uppercase">
+              {CONFIG.tagline}
+            </span>
+          </span>
+        </a>
+
+        <nav
+          id="main-nav"
+          aria-label="Principal"
+          className={`max-lg:fixed max-lg:inset-x-0 max-lg:top-[76px] max-lg:bottom-0 max-lg:overflow-y-auto max-lg:bg-bg/98 max-lg:px-4 max-lg:pt-6 max-lg:pb-8 max-lg:transition-[opacity,transform,visibility] max-lg:duration-300 max-lg:ease-smooth lg:justify-self-center ${
+            menuOpen
+              ? "max-lg:visible max-lg:translate-y-0 max-lg:opacity-100"
+              : "max-lg:invisible max-lg:-translate-y-3 max-lg:opacity-0"
+          }`}
+        >
+          <ul className="flex flex-col lg:flex-row lg:gap-[0.15rem]">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={closeMenu}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`relative block font-mono uppercase no-underline transition-colors duration-200 max-lg:border-b max-lg:border-line max-lg:px-2 max-lg:py-[1.05rem] max-lg:text-center max-lg:text-base max-lg:tracking-[0.06em] lg:rounded-full lg:px-[0.8rem] lg:py-[0.55rem] lg:text-[0.8rem] lg:tracking-[0.06em] lg:hover:bg-ink/[0.07] hover:text-amber-light ${
+                      isActive ? "text-amber-light" : "text-[#e4dbcd]"
+                    }`}
+                  >
+                    {item.label}
+                    {isActive ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute rounded-full bg-amber-light max-lg:top-1/2 max-lg:right-2 max-lg:h-2 max-lg:w-2 max-lg:-translate-y-1/2 lg:bottom-[2px] lg:left-1/2 lg:h-[5px] lg:w-[5px] lg:-translate-x-1/2"
+                      />
+                    ) : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <a
+            href="#contacto"
+            onClick={closeMenu}
+            className="mx-auto mt-7 flex min-h-12 w-full max-w-[340px] items-center justify-center gap-2.5 rounded-full border-[1.5px] border-transparent bg-amber px-6 py-3 text-center font-semibold tracking-[0.015em] text-on-accent no-underline transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-amber-light hover:shadow-[0_10px_28px_rgba(212,140,62,0.32)] active:translate-y-px lg:hidden"
+          >
+            <i className="fa-brands fa-whatsapp" aria-hidden="true" /> Hacer una consulta
+          </a>
+        </nav>
+
+        <div className="flex gap-2 lg:justify-self-end">
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-controls="cart"
+            aria-haspopup="dialog"
+            aria-label={`Abrir mi consulta (${cartCount} producto${cartCount === 1 ? "" : "s"})`}
+            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-colors duration-200 hover:border-amber-light hover:text-amber-light"
+          >
+            <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
+            {cartCount > 0 ? (
+              <span
+                key={bumpKey}
+                className={`absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent ${
+                  bumpKey > 0 ? "animate-bump" : ""
+                }`}
+              >
+                {cartCount}
+              </span>
+            ) : null}
+          </button>
+
+          <button
+            ref={menuBtnRef}
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-controls="main-nav"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-colors duration-200 hover:border-amber-light hover:text-amber-light lg:hidden"
+          >
+            <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
