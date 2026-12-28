@@ -31,7 +31,9 @@ export function HowToBuySection({ cartCount, bumpKey, onOpenCart }) {
               >
                 0{idx + 1}
               </span>
-              <i className={`${step.icon} mb-[0.95rem] block text-2xl text-amber-light`} aria-hidden="true" />
+              <span className="mb-[0.95rem] block text-2xl text-amber-light">
+                <i className={step.icon} aria-hidden="true" />
+              </span>
               <h3 className="mb-[0.4rem] font-brand text-[1.14rem]">{step.title}</h3>
               <p className="text-[0.94rem] text-muted">{step.desc}</p>
             </Reveal>

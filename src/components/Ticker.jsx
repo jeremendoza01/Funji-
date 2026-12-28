@@ -7,7 +7,9 @@ function TickerTrack() {
       {TICKER_ITEMS.map((item) => (
         <Fragment key={item}>
           <span className="inline-flex items-center leading-none">{item}</span>
-          <i className="fa-solid fa-circle-dot inline-flex items-center text-[0.45rem] leading-none opacity-65" />
+          <span className="inline-flex items-center text-[0.45rem] leading-none opacity-65">
+            <i className="fa-solid fa-circle-dot" />
+          </span>
         </Fragment>
       ))}
     </div>

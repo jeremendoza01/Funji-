@@ -36,7 +36,9 @@ export function CultivoSection() {
               >
                 0{idx + 1}
               </span>
-              <i className={`${step.icon} mb-[0.95rem] block text-2xl text-amber-light`} aria-hidden="true" />
+              <span className="mb-[0.95rem] block text-2xl text-amber-light">
+                <i className={step.icon} aria-hidden="true" />
+              </span>
               <h3 className="mb-[0.4rem] font-brand text-[1.14rem]">{step.title}</h3>
               <p className="text-[0.94rem] text-muted">{step.desc}</p>
             </Reveal>
@@ -117,10 +119,9 @@ export function CultivoSection() {
               key={tip.title}
               className="flex items-start gap-4 rounded-[20px] border border-line bg-surface px-[1.35rem] py-5"
             >
-              <i
-                className={`${tip.icon} grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-moss/16 text-[1.1rem] text-moss-light`}
-                aria-hidden="true"
-              />
+              <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[12px] bg-moss/16 text-[1.1rem] text-moss-light">
+                <i className={tip.icon} aria-hidden="true" />
+              </span>
               <div>
                 <h3 className="mb-[0.3rem] font-brand text-[1.08rem]">{tip.title}</h3>
                 <p className="text-[0.92rem] text-muted">{tip.desc}</p>
