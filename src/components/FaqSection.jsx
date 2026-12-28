@@ -1,32 +1,10 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { FAQ_ITEMS } from "../data/content";
 import { Reveal } from "./Reveal";
 
 function FaqAccordionItem({ item, index }) {
   const [open, setOpen] = useState(false);
-  const [height, setHeight] = useState(0);
-  const contentRef = useRef(null);
-
-  useEffect(() => {
-    const node = contentRef.current;
-    if (!node) return;
-    if (open) {
-      setHeight(node.scrollHeight);
-    } else {
-      setHeight(0);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const node = contentRef.current;
-    if (!node || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => {
-      setHeight(node.scrollHeight);
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [open]);
 
   const btnId = `faq-btn-${index}`;
   const panelId = `faq-panel-${index}`;
@@ -46,31 +24,34 @@ function FaqAccordionItem({ item, index }) {
         className="flex min-h-[58px] w-full items-center justify-between gap-4 rounded-[12px] px-5 py-4 text-left font-semibold text-ink transition-[color,transform] duration-[160ms] ease-ui-out hover-fine:text-amber-light active:scale-[0.99]"
       >
         <span>{item.question}</span>
-        <span
+        <motion.span
           aria-hidden="true"
-          className={`flex-none text-[1.6rem] leading-none font-normal text-amber-light transition-transform duration-200 ease-ui-out ${
-            open ? "rotate-45" : "rotate-0"
-          }`}
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ type: "spring", visualDuration: 0.24, bounce: 0.16 }}
+          className="flex-none text-[1.6rem] leading-none font-normal text-amber-light"
         >
           +
-        </span>
+        </motion.span>
       </button>
 
-      {/* Acordeón con altura medida: 200ms var(--ease-out) + visibility para tab-order */}
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={btnId}
-        aria-hidden={!open}
-        className={`overflow-hidden transition-[height,opacity,visibility] duration-200 ease-ui-out motion-reduce:transition-[opacity,visibility] ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
-        style={{ height: `${height}px` }}
-      >
-        <div ref={contentRef} className="px-5 pb-5 text-muted">
-          <p>{item.answer}</p>
-        </div>
-      </div>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={btnId}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="px-5 pb-5 text-muted">
+              <p>{item.answer}</p>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

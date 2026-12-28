@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { MotionConfig } from "motion/react";
 import { useCart } from "./hooks/useCart";
 import { useActiveSection } from "./hooks/useActiveSection";
+import { ScrollProgress } from "./components/ScrollProgress";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Ticker } from "./components/Ticker";
@@ -45,13 +47,20 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [lightboxMedia, setLightboxMedia] = useState(null);
-  const [toast, setToast] = useState({ visible: false, message: "", icon: "fa-circle-check" });
+  const [toast, setToast] = useState({ id: 0, visible: false, message: "", icon: "fa-circle-check" });
 
   // Sonner principle: pausar el timer del toast en hover o si la pestaña queda oculta
   const toastTimerRef = useRef(null);
   const toastDeadlineRef = useRef(0);
   const toastRemainingRef = useRef(TOAST_DURATION_MS);
   const toastVisibleRef = useRef(false);
+
+  const dismissToast = useCallback(() => {
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = null;
+    toastVisibleRef.current = false;
+    setToast((prev) => ({ ...prev, visible: false }));
+  }, []);
 
   const scheduleToastDismiss = useCallback((ms) => {
     clearTimeout(toastTimerRef.current);
@@ -79,7 +88,7 @@ export default function App() {
   const showToast = useCallback(
     (message, icon = "fa-circle-check") => {
       toastVisibleRef.current = true;
-      setToast({ visible: true, message, icon });
+      setToast((prev) => ({ id: prev.id + 1, visible: true, message, icon }));
       scheduleToastDismiss(TOAST_DURATION_MS);
     },
     [scheduleToastDismiss]
@@ -153,8 +162,10 @@ export default function App() {
   }, [clearCart, showToast]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user" transition={{ ease: [0.23, 1, 0.32, 1] }}>
       <div id="top" />
+      <ScrollProgress />
+
       <a
         href="#main"
         className="fixed -top-20 left-4 z-[1000] rounded-[12px] bg-amber-light px-[1.1rem] py-3 font-bold text-on-accent no-underline transition-[top] duration-200 ease-ui-out focus:top-4"
@@ -210,7 +221,12 @@ export default function App() {
         onClose={() => setLightboxMedia(null)}
       />
 
-      <Toast toast={toast} onPause={pauseToast} onResume={resumeToast} />
-    </>
+      <Toast
+        toast={toast}
+        onPause={pauseToast}
+        onResume={resumeToast}
+        onDismiss={dismissToast}
+      />
+    </MotionConfig>
   );
 }

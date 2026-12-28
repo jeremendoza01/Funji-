@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useCallback, Fragment } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { SPECIES_LIST } from "../data/species";
 import { SCIENTIFIC_SOURCES } from "../data/content";
 import { Reveal } from "./Reveal";
@@ -6,12 +7,31 @@ import { Reveal } from "./Reveal";
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+const panelVariants = {
+  enter: ({ dir, reduced }) => ({
+    opacity: 0,
+    x: reduced ? 0 : dir * 18,
+    filter: reduced ? "blur(0px)" : "blur(2px)",
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+    filter: "blur(0px)",
+  },
+  exit: ({ dir, reduced }) => ({
+    opacity: 0,
+    x: reduced ? 0 : dir * -14,
+    filter: reduced ? "blur(0px)" : "blur(2px)",
+  }),
+};
+
 export function SpeciesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(0); // 0 = inicial, 1 = derecha, -1 = izquierda
+  const [direction, setDirection] = useState(1);
   const [clipInset, setClipInset] = useState("inset(0 100% 0 0 round 999px)");
   const [clipReady, setClipReady] = useState(false);
 
+  const reduceMotion = useReducedMotion();
   const listRef = useRef(null);
   const tabRefs = useRef([]);
 
@@ -68,12 +88,7 @@ export function SpeciesSection() {
     tabRefs.current[nextIndex]?.focus();
   };
 
-  const panelAnimClass =
-    direction > 0
-      ? "animate-panel-from-right"
-      : direction < 0
-        ? "animate-panel-from-left"
-        : "";
+  const customState = { dir: direction, reduced: Boolean(reduceMotion) };
 
   return (
     <section id="especies" aria-labelledby="especies-title" className="bg-bg-2 py-[clamp(4rem,9vw,6.75rem)]">
@@ -95,7 +110,7 @@ export function SpeciesSection() {
         </Reveal>
 
         <Reveal>
-          {/* Tabs con indicador clip-path sincronizado (RECIPES.md: Tab indicator with color transition) */}
+          {/* Tabs con indicador clip-path sincronizado (CSS compositor, sin layout jank) */}
           <div className="mb-6 flex justify-center">
             <div
               ref={listRef}
@@ -126,7 +141,6 @@ export function SpeciesSection() {
                 );
               })}
 
-              {/* Capa duplicada activa recortada con clip-path para sincronizar fondo y color de texto */}
               <div
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 flex flex-wrap justify-center gap-2 ${
@@ -148,46 +162,57 @@ export function SpeciesSection() {
             </div>
           </div>
 
-          <div
-            key={activeSpecies.id}
-            role="tabpanel"
-            id={`panel-${activeSpecies.id}`}
-            aria-labelledby={`tab-${activeSpecies.id}`}
-            tabIndex={0}
-            className={`rounded-[20px] border border-line bg-surface p-[clamp(1.35rem,4vw,2.5rem)] ${panelAnimClass}`}
-          >
-            <div className="grid items-start gap-8 min-[880px]:grid-cols-[1.45fr_1fr]">
-              <div>
-                <p className="mb-2 font-mono text-[0.8rem] tracking-[0.06em] text-amber-light uppercase">
-                  {activeSpecies.latin}
-                </p>
-                <h3 className="mb-4 font-brand text-[clamp(1.45rem,3.8vw,1.95rem)]">
-                  {activeSpecies.title}
-                </h3>
-                {activeSpecies.paragraphs.map((para, idx) => (
-                  <p key={idx} className="mb-4 max-w-[66ch] text-[#ded6c9] last:mb-0">
-                    {para}
-                  </p>
-                ))}
-              </div>
+          {/* Crossfade direccional con AnimatePresence popLayout (estilo motion.dev) */}
+          <div className="relative overflow-hidden rounded-[20px] border border-line bg-surface">
+            <AnimatePresence mode="popLayout" initial={false} custom={customState}>
+              <motion.div
+                key={activeSpecies.id}
+                custom={customState}
+                variants={panelVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+                role="tabpanel"
+                id={`panel-${activeSpecies.id}`}
+                aria-labelledby={`tab-${activeSpecies.id}`}
+                tabIndex={0}
+                className="p-[clamp(1.35rem,4vw,2.5rem)]"
+              >
+                <div className="grid items-start gap-8 min-[880px]:grid-cols-[1.45fr_1fr]">
+                  <div>
+                    <p className="mb-2 font-mono text-[0.8rem] tracking-[0.06em] text-amber-light uppercase">
+                      {activeSpecies.latin}
+                    </p>
+                    <h3 className="mb-4 font-brand text-[clamp(1.45rem,3.8vw,1.95rem)]">
+                      {activeSpecies.title}
+                    </h3>
+                    {activeSpecies.paragraphs.map((para, idx) => (
+                      <p key={idx} className="mb-4 max-w-[66ch] text-[#ded6c9] last:mb-0">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
 
-              <ul className="grid content-start gap-[0.7rem]">
-                {activeSpecies.facts.map((fact) => (
-                  <li
-                    key={fact.label}
-                    className="flex items-start gap-[0.85rem] rounded-[12px] border border-line bg-surface-2 px-[1.05rem] py-[0.95rem] text-[0.94rem]"
-                  >
-                    <i
-                      className={`${fact.icon} mt-1 w-5 shrink-0 text-center ${activeSpecies.factIconClass}`}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <strong className="text-ink">{fact.label}</strong> {fact.text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  <ul className="grid content-start gap-[0.7rem]">
+                    {activeSpecies.facts.map((fact) => (
+                      <li
+                        key={fact.label}
+                        className="flex items-start gap-[0.85rem] rounded-[12px] border border-line bg-surface-2 px-[1.05rem] py-[0.95rem] text-[0.94rem]"
+                      >
+                        <i
+                          className={`${fact.icon} mt-1 w-5 shrink-0 text-center ${activeSpecies.factIconClass}`}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          <strong className="text-ink">{fact.label}</strong> {fact.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </Reveal>
 

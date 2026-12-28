@@ -51,13 +51,7 @@
   --ease-ui-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Animaciones one-shot y bucles ambientales */
-  --animate-hero-lead: hero-lead 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-hero-support: hero-support 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-hero-fade: fade-only 400ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-panel-from-right: panel-from-right 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-panel-from-left: panel-from-left 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
-  --animate-pop: pop-enter 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  /* Bucles ambientales en compositor CSS */
   --animate-bump: bump 280ms cubic-bezier(0.23, 1, 0.32, 1);
   --animate-float: float 2.4s ease-in-out infinite;
   --animate-marquee: marquee 48s linear infinite;
@@ -111,29 +105,6 @@
     outline-offset: 3px;
     border-radius: 8px;
   }
-
-  dialog {
-    max-width: none;
-    max-height: none;
-    margin: auto;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-ink);
-  }
-
-  dialog::backdrop {
-    background: rgba(6, 5, 4, 0.78);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    transition: opacity 220ms var(--ease-out);
-  }
-
-  dialog[data-state="open"]::backdrop {
-    opacity: 1;
-    transition: opacity 260ms var(--ease-out);
-  }
 }
 
 /* Fondos compuestos con gradientes e imagen */
@@ -158,100 +129,7 @@
   background-position: right 1rem center;
 }
 
-/* Reveal de imagen con clip-path (marketing surface, una sola vez) */
-.image-clip-reveal {
-  clip-path: inset(0 0 12% 0 round 20px);
-  opacity: 0;
-  transition:
-    clip-path 600ms var(--ease-in-out),
-    opacity 450ms var(--ease-out);
-}
-
-.image-clip-reveal[data-visible="true"] {
-  clip-path: inset(0 0 0 0 round 20px);
-  opacity: 1;
-}
-
-.image-clip-reveal img {
-  transform: scale(1.04);
-  transition: transform 650ms var(--ease-out);
-}
-
-.image-clip-reveal[data-visible="true"] img {
-  transform: scale(1);
-}
-
-/* Keyframes (solo transform, opacity y blur <= 4px para crossfade) */
-@keyframes hero-lead {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes hero-support {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-only {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes panel-from-right {
-  from {
-    opacity: 0;
-    transform: translateX(10px);
-    filter: blur(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes panel-from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-    filter: blur(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-    filter: blur(0);
-  }
-}
-
-@keyframes pop-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
+/* Keyframes ambientales */
 @keyframes bump {
   50% {
     transform: scale(1.22);
@@ -292,20 +170,10 @@
   }
 }
 
-/* Reduced motion: más suave y sin desplazamientos, pero manteniendo fades de comprensión */
+/* Reduced motion: sin desplazamientos ni bucles ambientales, manteniendo fades suaves */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .animate-hero-lead,
-  .animate-hero-support,
-  .animate-panel-from-right,
-  .animate-panel-from-left,
-  .animate-pop {
-    animation-name: fade-only !important;
-    animation-duration: 200ms !important;
-    animation-delay: 0ms !important;
   }
 
   .animate-float,
@@ -314,15 +182,5 @@
   .animate-marquee,
   .animate-bump {
     animation: none !important;
-  }
-
-  .image-clip-reveal {
-    clip-path: inset(0 0 0 0 round 20px);
-    transition: opacity 220ms ease;
-  }
-
-  .image-clip-reveal img {
-    transform: none;
-    transition: none;
   }
 }

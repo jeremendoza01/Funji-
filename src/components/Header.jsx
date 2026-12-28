@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { CONFIG, NAV_ITEMS, scrollToTop } from "../config";
 
 export function Header({
@@ -97,8 +98,10 @@ export function Header({
                   >
                     {item.label}
                     {isActive ? (
-                      <span
+                      <motion.span
+                        layoutId="nav-active-dot"
                         aria-hidden="true"
+                        transition={{ type: "spring", visualDuration: 0.34, bounce: 0.18 }}
                         className="absolute rounded-full bg-amber-light max-lg:top-1/2 max-lg:right-2 max-lg:h-2 max-lg:w-2 max-lg:-translate-y-1/2 lg:bottom-[2px] lg:left-1/2 lg:h-[5px] lg:w-[5px] lg:-translate-x-1/2"
                       />
                     ) : null}
@@ -127,16 +130,20 @@ export function Header({
             className="relative inline-grid h-[46px] w-[46px] place-items-center rounded-full border border-line bg-bg/45 text-[1.08rem] text-ink transition-[transform,border-color,color] duration-[160ms] ease-ui-out hover-fine:border-amber-light hover-fine:text-amber-light active:scale-[0.95]"
           >
             <i className="fa-solid fa-basket-shopping" aria-hidden="true" />
-            {cartCount > 0 ? (
-              <span
-                key={bumpKey}
-                className={`absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent tabular-nums ${
-                  bumpKey > 0 ? "animate-bump" : ""
-                }`}
-              >
-                {cartCount}
-              </span>
-            ) : null}
+            <AnimatePresence mode="popLayout">
+              {cartCount > 0 ? (
+                <motion.span
+                  key={`${cartCount}-${bumpKey}`}
+                  initial={{ scale: 0.72, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.72, opacity: 0 }}
+                  transition={{ type: "spring", visualDuration: 0.28, bounce: 0.35 }}
+                  className="absolute -top-1 -right-1 grid h-[22px] min-w-[22px] place-items-center rounded-full bg-amber-light px-1.5 text-[0.74rem] leading-none font-bold text-on-accent tabular-nums"
+                >
+                  {cartCount}
+                </motion.span>
+              ) : null}
+            </AnimatePresence>
           </button>
 
           <button

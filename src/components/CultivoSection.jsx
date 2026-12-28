@@ -1,7 +1,23 @@
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useReducedMotion } from "motion/react";
 import { CULTIVO_STEPS, CULTIVO_SPECS, KITCHEN_TIPS } from "../data/cultivo";
 import { Reveal } from "./Reveal";
 
 export function CultivoSection() {
+  const stepsRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  // Progreso de las 5 etapas ligado al scroll
+  const { scrollYProgress } = useScroll({
+    target: stepsRef,
+    offset: ["start 85%", "end 62%"],
+  });
+  const lineScaleX = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <section id="cultivo" aria-labelledby="cultivo-title" className="py-[clamp(4rem,9vw,6.75rem)]">
       <div className="mx-auto w-[min(100%-2rem,1180px)]">
@@ -22,28 +38,41 @@ export function CultivoSection() {
           </p>
         </Reveal>
 
-        <ol className="grid grid-cols-1 gap-4 min-[620px]:grid-cols-2 min-[1080px]:grid-cols-5">
-          {CULTIVO_STEPS.map((step, idx) => (
-            <Reveal
-              key={step.title}
-              as="li"
-              delay={idx}
-              className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-[transform,border-color,opacity] duration-200 ease-ui-out hover-fine:-translate-y-[3px] hover-fine:border-amber-light/40"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14] tabular-nums"
+        <div ref={stepsRef} className="relative">
+          {/* Línea de progreso del ciclo biológico en desktop */}
+          <div
+            aria-hidden="true"
+            className="mb-4 hidden h-[2px] overflow-hidden rounded-full bg-line min-[1080px]:block"
+          >
+            <motion.div
+              style={reduceMotion ? { scaleX: 1 } : { scaleX: lineScaleX }}
+              className="h-full origin-left bg-gradient-to-r from-amber via-amber-light to-moss-light"
+            />
+          </div>
+
+          <ol className="grid grid-cols-1 gap-4 min-[620px]:grid-cols-2 min-[1080px]:grid-cols-5">
+            {CULTIVO_STEPS.map((step, idx) => (
+              <Reveal
+                key={step.title}
+                as="li"
+                delay={idx}
+                className="relative overflow-hidden rounded-[20px] border border-line bg-surface px-[1.35rem] py-[1.55rem] transition-[transform,border-color] duration-200 ease-ui-out hover-fine:-translate-y-[3px] hover-fine:border-amber-light/40"
               >
-                0{idx + 1}
-              </span>
-              <span className="mb-[0.95rem] block text-2xl text-amber-light">
-                <i className={step.icon} aria-hidden="true" />
-              </span>
-              <h3 className="mb-[0.4rem] font-brand text-[1.14rem]">{step.title}</h3>
-              <p className="text-[0.94rem] text-muted">{step.desc}</p>
-            </Reveal>
-          ))}
-        </ol>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[0.55rem] right-[0.95rem] font-mono text-[2.8rem] leading-none font-semibold text-amber-light/[0.14] tabular-nums"
+                >
+                  0{idx + 1}
+                </span>
+                <span className="mb-[0.95rem] block text-2xl text-amber-light">
+                  <i className={step.icon} aria-hidden="true" />
+                </span>
+                <h3 className="mb-[0.4rem] font-brand text-[1.14rem]">{step.title}</h3>
+                <p className="text-[0.94rem] text-muted">{step.desc}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
 
         {/* Tabla técnica verificada */}
         <Reveal className="mt-11 overflow-hidden rounded-[20px] border border-line bg-surface">

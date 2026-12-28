@@ -6,6 +6,7 @@ Sitio web oficial de **Fungi Concarán** (Concarán, San Luis, Argentina) — cu
 
 - **React 19** + **Vite 6**
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Motion** (`motion/react`) — animaciones con físicas spring, scroll parallax, layout FLIP y gestos
 - **Despliegue en Vercel** (`dist/` configurado en `vercel.json`)
 
 ## Desarrollo local
